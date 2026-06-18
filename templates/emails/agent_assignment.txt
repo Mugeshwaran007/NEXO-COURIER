@@ -1,0 +1,16 @@
+Dear {{ agent_name }},
+
+A shipment has been assigned to you.
+
+Shipment Details
+--------------------------
+AWB Number: {{ awb }}
+
+Hub Verification OTP
+--------------------------
+{{ hub_otp }}
+
+Please enter this OTP in the Agent Dashboard to accept the shipment.
+
+Regards,
+NEXO Express Operations

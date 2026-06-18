@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEXO · Courier Tracking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Font: Inter for corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== GLOBAL RESET & TYPOGRAPHY ===== */
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        /* ===== ENTERPRISE NAVBAR (White, Minimalist, Corporate) ===== */
+        .navbar-enterprise {
+            background: #ffffff !important;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        
+        .navbar-enterprise .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+            color: #0A2540 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .navbar-enterprise .navbar-brand i {
+            font-size: 1.6rem;
+            color: #0A2540;
+        }
+        
+        .navbar-enterprise .navbar-brand .tagline {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #64748b;
+            letter-spacing: 0.04em;
+            margin-left: 0.3rem;
+            opacity: 0.7;
+        }
+        
+        /* Navigation links - now positioned on the right side */
+        .navbar-enterprise .navbar-nav {
+            gap: 0.15rem;
+        }
+        
+        .navbar-enterprise .nav-link {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #334155 !important;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .navbar-enterprise .nav-link i {
+            margin-right: 5px;
+            font-size: 0.95rem;
+            color: #64748b;
+            transition: color 0.15s;
+        }
+        
+        .navbar-enterprise .nav-link:hover {
+            background: #f1f5f9;
+            color: #0A2540 !important;
+        }
+        
+        .navbar-enterprise .nav-link:hover i {
+            color: #0A2540;
+        }
+        
+        .navbar-enterprise .nav-link.active {
+            background: #eef2ff;
+            color: #0A2540 !important;
+            font-weight: 600;
+        }
+        
+        .navbar-enterprise .nav-link.active i {
+            color: #0A2540;
+        }
+        
+        /* Role Badge */
+        .role-badge {
+            background: #eef2ff;
+            color: #0A2540;
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            letter-spacing: 0.03em;
+            border: 1px solid rgba(10, 37, 64, 0.08);
+            margin-left: 4px;
+            text-transform: uppercase;
+        }
+        
+        /* Notification Bell */
+        .notification-bell {
+            position: relative;
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0.6rem;
+            border-radius: 30px;
+            color: #475569;
+            font-size: 1.2rem;
+            transition: background 0.15s;
+            margin-right: 2px;
+        }
+        
+        .notification-bell:hover {
+            background: #f1f5f9;
+        }
+        
+        .notification-bell .badge-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        /* Avatar */
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            background: #0A2540;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        
+        /* Profile Dropdown */
+        .profile-dropdown .dropdown-toggle::after {
+            display: none;
+        }
+        
+        .profile-dropdown .dropdown-menu {
+            border: none;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            padding: 0.4rem 0;
+            margin-top: 10px;
+            min-width: 210px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .profile-dropdown .dropdown-item {
+            font-size: 0.85rem;
+            padding: 0.5rem 1.2rem;
+            color: #1e293b;
+        }
+        
+        .profile-dropdown .dropdown-item i {
+            width: 20px;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        
+        .profile-dropdown .dropdown-item:hover {
+            background: #f8fafc;
+        }
+        
+        .profile-dropdown .dropdown-divider {
+            margin: 0.3rem 0;
+            border-color: #f1f5f9;
+        }
+        
+        /* Desktop: navigation links aligned to right */
+        @media (min-width: 992px) {
+            .navbar-enterprise .navbar-collapse {
+                display: flex !important;
+                flex-basis: auto;
+            }
+            .navbar-enterprise .navbar-nav {
+                flex-direction: row;
+                align-items: center;
+                margin-left: auto;
+            }
+            .navbar-enterprise .ms-auto {
+                margin-left: auto !important;
+            }
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 991.98px) {
+            .navbar-enterprise .navbar-nav {
+                padding-top: 0.5rem;
+            }
+            .navbar-enterprise .nav-link {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.85rem;
+            }
+            .navbar-enterprise .navbar-brand .tagline {
+                display: none;
+            }
+        }
+        
+        /* ===== MAIN CONTENT AREA ===== */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0 3rem 0;
+        }
+        
+        /* ===== ENTERPRISE FOOTER (Navy Blue, High Contrast) ===== */
+        .footer-enterprise {
+            background: #0A2540;
+            color: #ffffff;
+            padding: 3.5rem 0 1.5rem 0;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .footer-enterprise h6 {
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #b9cadf;
+            margin-bottom: 1.2rem;
+        }
+        
+        .footer-enterprise .footer-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+        
+        .footer-enterprise .footer-brand i {
+            color: #b9cadf;
+            margin-right: 0.5rem;
+        }
+        
+        .footer-enterprise a {
+            color: #d4e0f0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+            transition: color 0.15s;
+        }
+        
+        .footer-enterprise a:hover {
+            color: white;
+        }
+        
+        .footer-enterprise p {
+            font-size: 0.85rem;
+            color: #cbdae9;
+            line-height: 1.7;
+            margin-bottom: 0.4rem;
+        }
+        
+        .footer-enterprise .newsletter-input {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            color: white;
+            font-size: 0.85rem;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        
+        .footer-enterprise .newsletter-input::placeholder {
+            color: #8da1bb;
+        }
+        
+        .footer-enterprise .newsletter-input:focus {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .footer-enterprise .btn-subscribe {
+            background: #2d6b9b;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1.6rem;
+            font-size: 0.85rem;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+        
+        .footer-enterprise .btn-subscribe:hover {
+            background: #3b7fb5;
+        }
+        
+        .footer-enterprise .social-icon {
+            color: #b9cadf;
+            font-size: 1.1rem;
+            margin-right: 1.2rem;
+            transition: color 0.15s;
+        }
+        
+        .footer-enterprise .social-icon:hover {
+            color: white;
+        }
+        
+        .footer-divider {
+            border-color: rgba(255, 255, 255, 0.06);
+            margin: 2rem 0 1.2rem 0;
+        }
+        
+        .footer-copy {
+            font-size: 0.75rem;
+            color: #7b96b5;
+        }
+        
+        .footer-copy a {
+            color: #7b96b5;
+            font-size: 0.75rem;
+        }
+        
+        .footer-copy a:hover {
+            color: white;
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .text-navy {
+            color: #0A2540;
+        }
+        
+        .bg-soft-navy {
+            background: #f0f4f9;
+        }
+        
+        .card-enterprise {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #f0f2f5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+        
+        .card-enterprise:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            background: #f0f4f9;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #0A2540;
+        }
+        
+        .badge-enterprise {
+            background: #eef2ff;
+            color: #0A2540;
+            border-radius: 100px;
+            padding: 0.2rem 1.2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================================ -->
+<!-- ENTERPRISE NAVBAR (White, Minimalist, Corporate)             -->
+<!-- ============================================================ -->
+<nav class="navbar navbar-expand-lg navbar-enterprise">
+    <div class="container">
+        <!-- Brand / Logo - NEXO -->
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-box-seam"></i> NEXO
+            <span class="tagline">| COURIER</span>
+        </a>
+
+        <!-- Toggle Button for Mobile -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links - Always near notification button -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <!-- Home - Always Visible -->
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">
+                        <i class="bi bi-house-door"></i> Home
+                    </a>
+                </li>
+
+                <!-- ============================================= -->
+                <!-- ROLE-BASED NAVIGATION (Django template logic) -->
+                <!-- ============================================= -->
+                {% if user.is_authenticated %}
+                    
+                    <!-- CUSTOMER ROLE -->
+                    {% if user.role == "CUSTOMER" %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/book-parcel/">
+                                <i class="bi bi-box"></i> Book Parcel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/customer/dashboard/">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                    
+                    <!-- AGENT ROLE -->
+                    {% elif user.role == "AGENT" %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/agent/dashboard/">
+                                <i class="bi bi-clipboard-data"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/agent/history/">
+                                <i class="bi bi-clock-history"></i> History
+                            </a>
+                        </li>
+                    
+                    <!-- STAFF ROLE -->
+                    {% elif user.role == "STAFF" %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/hub/dashboard/">
+                                <i class="bi bi-hdd-stack"></i> Hub Dashboard
+                            </a>
+                        </li>
+                    
+                    <!-- ADMIN ROLE -->
+                    {% elif user.role == "ADMIN" %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/analytics/admin-ops/">
+                                <i class="bi bi-sliders"></i> Admin Ops
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/analytics/">
+                                <i class="bi bi-graph-up-arrow"></i> Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/manage/create-account/">
+                                <i class="bi bi-person-plus"></i> Create
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/manage/complaints/">
+                                <i class="bi bi-chat-left-text"></i> Complaints
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    <!-- Common Authenticated Links -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/profile/">
+                            <i class="bi bi-person"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact/">
+                            <i class="bi bi-envelope"></i> Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout/">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+                
+                <!-- UNAUTHENTICATED -->
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login/">
+                            <i class="bi bi-key"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register/">
+                            <i class="bi bi-person-plus"></i> Register
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact/">
+                            <i class="bi bi-envelope"></i> Contact
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <!-- Right Side: Notification + Profile (always rightmost) -->
+            <div class="d-flex align-items-center flex-shrink-0">
+                <!-- Notification Bell -->
+                <button class="notification-bell" type="button" title="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge-dot"></span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="dropdown profile-dropdown">
+                    <a class="dropdown-toggle d-flex align-items-center text-decoration-none" href="#" 
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="avatar-circle">
+                            {% if user.is_authenticated %}
+                                {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1"|default:"U" }}
+                            {% else %}
+                                GU
+                            {% endif %}
+                        </div>
+                        {% if user.is_authenticated %}
+                            <span class="role-badge">{{ user.role }}</span>
+                        {% endif %}
+                    </a>
+                    
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile/"><i class="bi bi-person"></i> My Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        {% if user.is_authenticated %}
+                            <li><a class="dropdown-item text-danger" href="/logout/"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        {% else %}
+                            <li><a class="dropdown-item" href="/login/"><i class="bi bi-key"></i> Login</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- MAIN CONTENT (Block for child templates to override)         -->
+<!-- ============================================================ -->
+<main class="main-content">
+    <div class="container">
+        {% block content %}
+        <!-- Default content when no child template overrides -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card-enterprise">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap">
+                        <div>
+                            <h4 class="fw-semibold mb-1 text-navy">Welcome to NEXO</h4>
+                            <p class="text-secondary mb-0" style="font-size:0.95rem;">
+                                {% if user.is_authenticated %}
+                                    Logged in as <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                    <span class="badge-enterprise ms-2">{{ user.role }}</span>
+                                {% else %}
+                                    Please <a href="/login/" class="text-decoration-none">login</a> or 
+                                    <a href="/register/" class="text-decoration-none">register</a>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="mt-2 mt-sm-0">
+                            <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight:500;">
+                                <i class="bi bi-calendar3 me-1"></i> 18 Jun 2026
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Cards -->
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <div class="card-enterprise">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;">Total Parcels</span>
+                            <h3 class="fw-bold mb-0 text-navy">1,284</h3>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-success fw-semibold"><i class="bi bi-arrow-up"></i> 12%</span>
+                        <span class="text-secondary" style="font-size:0.85rem;">vs last week</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-enterprise">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;">In Transit</span>
+                            <h3 class="fw-bold mb-0 text-navy">342</h3>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-warning fw-semibold"><i class="bi bi-dash-circle"></i> 3%</span>
+                        <span class="text-secondary" style="font-size:0.85rem;">slight delay</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-enterprise">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon me-3">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+                        <div>
+                            <span class="text-secondary" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;">Delivered</span>
+                            <h3 class="fw-bold mb-0 text-navy">892</h3>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-success fw-semibold"><i class="bi bi-arrow-up"></i> 8%</span>
+                        <span class="text-secondary" style="font-size:0.85rem;">this month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role-Specific Info -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card-enterprise bg-soft-navy" style="border-color:#e2e8f0;">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-info-circle text-navy me-2" style="font-size:1.3rem;"></i>
+                        <span style="font-size:0.9rem;color:#1e293b;">
+                            {% if user.is_authenticated %}
+                                <strong>{{ user.role|title }}</strong> dashboard active.
+                                {% if user.role == "ADMIN" %}
+                                    Full administrative access enabled.
+                                {% elif user.role == "AGENT" %}
+                                    Manage deliveries and track shipments.
+                                {% elif user.role == "STAFF" %}
+                                    Hub operations and inventory management.
+                                {% elif user.role == "CUSTOMER" %}
+                                    Book parcels and track your deliveries.
+                                {% endif %}
+                            {% else %}
+                                <strong>Guest</strong> — please login to access your dashboard.
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+</main>
+
+<!-- ============================================================ -->
+<!-- ENTERPRISE FOOTER (Navy Blue, High Contrast, Organized)      -->
+<!-- ============================================================ -->
+<footer class="footer-enterprise">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Company Info -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-brand">
+                    <i class="bi bi-box-seam"></i> NEXO
+                </div>
+                <p class="mt-3" style="max-width:260px;">
+                    Enterprise logistics &amp; courier tracking platform. Trusted by 200+ companies worldwide.
+                </p>
+                <div class="mt-3">
+                    <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6">
+                <h6>Quick Links</h6>
+                <a href="#">About Us</a><br>
+                <a href="#">Careers</a><br>
+                <a href="#">Pricing</a><br>
+                <a href="#">Support</a><br>
+                <a href="#">Blog</a>
+            </div>
+
+            <!-- Services -->
+            <div class="col-lg-2 col-md-6">
+                <h6>Services</h6>
+                <a href="#">Express Delivery</a><br>
+                <a href="#">Freight</a><br>
+                <a href="#">International</a><br>
+                <a href="#">Warehousing</a><br>
+                <a href="#">API Integration</a>
+            </div>
+
+            <!-- Contact + Newsletter -->
+            <div class="col-lg-4 col-md-6">
+                <h6>Contact &amp; Newsletter</h6>
+                <p><i class="bi bi-geo-alt me-2"></i> 100 Corporate Ave, Suite 400</p>
+                <p><i class="bi bi-envelope me-2"></i> support@nexo.com</p>
+                <p><i class="bi bi-telephone me-2"></i> +1 (800) 555‑0199</p>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" style="flex:1;min-width:140px;">
+                    <button class="btn-subscribe" type="button">Subscribe</button>
+                </div>
+                <small style="color:#7b96b5;display:block;margin-top:6px;font-size:0.75rem;">
+                    Weekly insights, no spam.
+                </small>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <span class="footer-copy">© 2026 NEXO. All rights reserved.</span>
+            <span class="footer-copy">
+                <a href="#" class="me-3">Privacy</a>
+                <a href="#" class="me-3">Terms</a>
+                <a href="#">Cookies</a>
+            </span>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Admin Hubs</h2>
+
+<ul>
+
+{% for hub in hubs %}
+
+<li>
+
+{{ hub.name }}
+
+-
+
+{{ hub.city }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

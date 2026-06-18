@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Hub Manifest</h2>
+
+<table class="table">
+
+<tr>
+<th>AWB</th>
+<th>Hub</th>
+<th>Arrival</th>
+</tr>
+
+{% for m in movements %}
+
+<tr>
+
+<td>{{ m.parcel.awb_number }}</td>
+
+<td>{{ m.hub.name }}</td>
+
+<td>{{ m.arrived_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

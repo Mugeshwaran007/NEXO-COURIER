@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Verify Pickup OTP</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h4>
+
+            AWB:
+            {{ assignment.parcel.awb_number }}
+
+        </h4>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="otp"
+                class="form-control"
+                placeholder="Enter OTP">
+
+            <br>
+
+            <button
+                class="btn btn-success">
+
+                Verify
+
+            </button>
+
+        </form>
+
+        <br>
+
+        {{ message }}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-sliders2" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    Admin Operations Dashboard
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    Manage and monitor all system operations
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-calendar3 me-1"></i> {% now "d M Y" %}
+        </span>
+    </div>
+</div>
+
+<!-- ===== STATS CARDS ===== -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em;">Total Parcels</small>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ total_parcels }}</h2>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #eef2ff; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-box-seam" style="color: #0A2540; font-size: 1.6rem;"></i>
+                    </div>
+                </div>
+                <small class="text-secondary" style="font-size: 0.65rem;">
+                    <i class="bi bi-arrow-up text-success me-1" style="font-size: 0.5rem;"></i> Active shipments
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em;">Total Hubs</small>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ total_hubs }}</h2>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #f0fdf4; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-building" style="color: #22c55e; font-size: 1.6rem;"></i>
+                    </div>
+                </div>
+                <small class="text-secondary" style="font-size: 0.65rem;">
+                    <i class="bi bi-check-circle text-success me-1" style="font-size: 0.5rem;"></i> Active hubs
+                </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em;">Assignments</small>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ total_assignments }}</h2>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #fefce8; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-list-check" style="color: #f59e0b; font-size: 1.6rem;"></i>
+                    </div>
+                </div>
+                <small class="text-secondary" style="font-size: 0.65rem;">
+                    <i class="bi bi-clock text-warning me-1" style="font-size: 0.5rem;"></i> Active assignments
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== QUICK ACTION BUTTONS ===== -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <a href="/analytics/shipments/" class="btn w-100" 
+           style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); color: white; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="bi bi-box-seam" style="font-size: 1.2rem;"></i> Manage Shipments
+        </a>
+    </div>
+    <div class="col-md-3 col-6">
+        <a href="/analytics/agents/" class="btn w-100" 
+           style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="bi bi-people" style="font-size: 1.2rem;"></i> Manage Agents
+        </a>
+    </div>
+    <div class="col-md-3 col-6">
+        <a href="/analytics/hubs/" class="btn w-100" 
+           style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="bi bi-building" style="font-size: 1.2rem;"></i> Manage Hubs
+        </a>
+    </div>
+    <div class="col-md-3 col-6">
+        <a href="/analytics/reports/" class="btn w-100" 
+           style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%); color: white; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="bi bi-file-earmark-text" style="font-size: 1.2rem;"></i> Reports
+        </a>
+    </div>
+</div>
+
+<!-- ===== MANAGEMENT SECTIONS ===== -->
+<div class="row g-4">
+    <!-- Shipments Management -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease; height: 100%;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 24px; background: #0A2540; border-radius: 4px;"></div>
+                    <h6 class="fw-bold text-navy mb-0" style="font-size: 0.9rem;">Shipments</h6>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex flex-column gap-2">
+                    <a href="/admin/shipments/parcel/" class="btn w-100" 
+                       style="background: #f8fafc; color: #0A2540; border: 2px solid #e8edf5; border-radius: 12px; padding: 12px 16px; font-weight: 500; font-size: 0.85rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between;">
+                        <span><i class="bi bi-box me-2"></i> Manage Shipments</span>
+                        <i class="bi bi-chevron-right" style="color: #94a3b8;"></i>
+                    </a>
+                    <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Total Shipments</span>
+                            <span class="fw-bold text-navy" style="font-size: 0.85rem;">{{ total_parcels }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Pending</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #f59e0b;">{{ pending_shipments|default:"0" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Delivered</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #22c55e;">{{ delivered_shipments|default:"0" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deliveries Management -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease; height: 100%;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 24px; background: #22c55e; border-radius: 4px;"></div>
+                    <h6 class="fw-bold text-navy mb-0" style="font-size: 0.9rem;">Deliveries</h6>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex flex-column gap-2">
+                    <a href="/admin/delivery/deliveryassignment/" class="btn w-100" 
+                       style="background: #f8fafc; color: #0A2540; border: 2px solid #e8edf5; border-radius: 12px; padding: 12px 16px; font-weight: 500; font-size: 0.85rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between;">
+                        <span><i class="bi bi-truck me-2"></i> Manage Deliveries</span>
+                        <i class="bi bi-chevron-right" style="color: #94a3b8;"></i>
+                    </a>
+                    <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Total Assignments</span>
+                            <span class="fw-bold text-navy" style="font-size: 0.85rem;">{{ total_assignments }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Out for Delivery</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #0d6efd;">{{ out_for_delivery|default:"0" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Completed</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #22c55e;">{{ completed_deliveries|default:"0" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hubs Management -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease; height: 100%;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 24px; background: #f59e0b; border-radius: 4px;"></div>
+                    <h6 class="fw-bold text-navy mb-0" style="font-size: 0.9rem;">Hubs</h6>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex flex-column gap-2">
+                    <a href="/admin/hubs/hub/" class="btn w-100" 
+                       style="background: #f8fafc; color: #0A2540; border: 2px solid #e8edf5; border-radius: 12px; padding: 12px 16px; font-weight: 500; font-size: 0.85rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between;">
+                        <span><i class="bi bi-building me-2"></i> Manage Hubs</span>
+                        <i class="bi bi-chevron-right" style="color: #94a3b8;"></i>
+                    </a>
+                    <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Total Hubs</span>
+                            <span class="fw-bold text-navy" style="font-size: 0.85rem;">{{ total_hubs }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Active Hubs</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #22c55e;">{{ active_hubs|default:total_hubs }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-secondary" style="font-size: 0.75rem;">Staff Assigned</span>
+                            <span class="fw-bold" style="font-size: 0.85rem; color: #0A2540;">{{ staff_count|default:"0" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== RECENT ACTIVITY ===== -->
+<div class="card border-0 shadow-sm mt-4" style="border-radius: 16px; overflow: hidden;">
+    <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 4px; height: 24px; background: #0A2540; border-radius: 4px;"></div>
+            <div>
+                <h5 class="fw-bold text-navy mb-0" style="font-size: 1rem;">Recent Activity</h5>
+                <small class="text-secondary" style="font-size: 0.75rem;">Latest system updates</small>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3 p-2" style="border-radius: 12px; background: #f8fafc;">
+                <div style="width: 36px; height: 36px; background: #eef2ff; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-box" style="color: #0A2540;"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div style="font-weight: 500; color: #1e293b; font-size: 0.85rem;">New shipment booked</div>
+                    <small class="text-secondary" style="font-size: 0.7rem;">AWB: NEXO-2026-001234</small>
+                </div>
+                <small class="text-secondary" style="font-size: 0.7rem;">2 mins ago</small>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2" style="border-radius: 12px; background: #f8fafc;">
+                <div style="width: 36px; height: 36px; background: #f0fdf4; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-check-circle" style="color: #22c55e;"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div style="font-weight: 500; color: #1e293b; font-size: 0.85rem;">Parcel delivered successfully</div>
+                    <small class="text-secondary" style="font-size: 0.7rem;">AWB: NEXO-2026-001233</small>
+                </div>
+                <small class="text-secondary" style="font-size: 0.7rem;">15 mins ago</small>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2" style="border-radius: 12px; background: #f8fafc;">
+                <div style="width: 36px; height: 36px; background: #fefce8; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-people" style="color: #f59e0b;"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div style="font-weight: 500; color: #1e293b; font-size: 0.85rem;">New agent assigned</div>
+                    <small class="text-secondary" style="font-size: 0.7rem;">Agent: John Doe</small>
+                </div>
+                <small class="text-secondary" style="font-size: 0.7rem;">1 hour ago</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== BUTTON HOVER EFFECTS ===== */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(10, 37, 64, 0.15) !important;
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    /* ===== STAT CARDS HOVER ===== */
+    .col-md-4 .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* ===== MANAGEMENT CARD HOVER ===== */
+    .col-md-4 .card {
+        transition: all 0.3s ease;
+    }
+    
+    .col-md-4 .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    .col-md-4 .card .btn:hover {
+        background: #f1f5f9 !important;
+        border-color: #0A2540 !important;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .btn {
+            padding: 12px 16px;
+            font-size: 0.85rem;
+        }
+        .d-flex.flex-wrap.align-items-center.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+        }
+        .col-md-4 .card {
+            margin-bottom: 1rem;
+        }
+        .recent-activity .d-flex {
+            flex-wrap: wrap;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-4.col-6 {
+            padding: 0 4px;
+        }
+        .col-md-4 .card-body {
+            padding: 1rem !important;
+        }
+        .col-md-4 .card-body h2 {
+            font-size: 1.6rem !important;
+        }
+        .col-md-3.col-6 {
+            padding: 0 4px;
+        }
+        .col-md-3.col-6 .btn {
+            padding: 10px 8px;
+            font-size: 0.7rem;
+        }
+        .col-md-3.col-6 .btn i {
+            font-size: 1rem !important;
+        }
+    }
+</style>
+
+{% endblock %}

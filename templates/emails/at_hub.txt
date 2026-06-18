@@ -1,0 +1,18 @@
+Dear {{ customer_name }},
+
+We are pleased to inform you that your shipment has arrived at the NEXO Processing Hub.
+
+Shipment Details
+------------------------------
+AWB Number: {{ awb }}
+
+Current Status
+------------------------------
+AT HUB
+
+Your parcel is now being prepared for final delivery assignment.
+
+You will receive another notification once the parcel is out for delivery.
+
+Regards,
+NEXO Express

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Assign Agent</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Parcel</label>
+
+    <select
+        name="parcel"
+        class="form-control">
+
+        {% for parcel in parcels %}
+
+        <option
+            value="{{ parcel.id }}">
+
+            {{ parcel.awb_number }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <label>Agent</label>
+
+    <select
+        name="agent"
+        class="form-control">
+
+        {% for agent in agents %}
+
+        <option
+            value="{{ agent.id }}">
+
+            {{ agent.user.email }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <button
+        class="btn btn-success">
+
+        Assign Agent
+
+    </button>
+
+</form>
+
+{% endblock %}

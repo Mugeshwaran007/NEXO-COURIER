@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<div class="text-center py-4">
+    <h1 class="display-4 fw-bold text-navy" style="letter-spacing: -0.02em;">
+        <i class="bi bi-box-seam text-primary me-2" style="color: #0A2540 !important;"></i>
+        Track Your Shipment
+    </h1>
+    <p class="lead text-secondary" style="font-size: 1.1rem; max-width: 500px; margin: 0 auto;">
+        Enter your AWB number below for real-time tracking updates
+    </p>
+</div>
+
+<!-- ===== TRACKING CARD ===== -->
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; background: white; overflow: hidden;">
+            <!-- Card Header with subtle accent -->
+            <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                <div class="d-flex align-items-center">
+                    <div class="stat-icon me-3" style="width: 40px; height: 40px; background: #eef2ff; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-search" style="color: #0A2540; font-size: 1.2rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-semibold mb-0 text-navy" style="font-size: 1rem;">Track Shipment</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Enter your 10-15 digit AWB number</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <form method="GET" action="/track/">
+                    <div class="row g-3 align-items-end">
+                        <!-- Input Field -->
+                        <div class="col-md-9">
+                            <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e2e8f0; transition: border-color 0.15s; background: #fafbfc;">
+                                <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 16px;">
+                                    <i class="bi bi-upc-scan"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    name="awb"
+                                    class="form-control border-0 bg-transparent"
+                                    placeholder="e.g. NEXO-2026-001234"
+                                    style="padding: 12px 8px; font-size: 0.95rem; outline: none; box-shadow: none;"
+                                    required
+                                    autofocus
+                                >
+                            </div>
+                            <small class="text-secondary d-block mt-2" style="font-size: 0.75rem;">
+                                <i class="bi bi-info-circle me-1"></i> 
+                                Example: NEXO-2026-001234 or 9876543210
+                            </small>
+                        </div>
+                        
+                        <!-- Track Button -->
+                        <div class="col-md-3">
+                            <button class="btn w-100" style="background: #0A2540; color: white; border-radius: 12px; padding: 12px 20px; font-weight: 600; font-size: 0.95rem; border: none; transition: all 0.2s ease; letter-spacing: 0.01em;">
+                                <i class="bi bi-arrow-right-circle me-1"></i> Track
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Quick Actions / Recent Searches (optional) -->
+                <div class="mt-4 pt-3 border-top" style="border-color: #f0f2f5 !important;">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="text-secondary" style="font-size: 0.8rem; font-weight: 500;">Recent:</span>
+                        <a href="#" class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none" style="font-weight: 400; font-size: 0.75rem; border-color: #e2e8f0 !important;">
+                            <i class="bi bi-clock-history me-1"></i> NEXO-2026-001234
+                        </a>
+                        <a href="#" class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none" style="font-weight: 400; font-size: 0.75rem; border-color: #e2e8f0 !important;">
+                            <i class="bi bi-clock-history me-1"></i> NEXO-2026-008765
+                        </a>
+                        <a href="#" class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none" style="font-weight: 400; font-size: 0.75rem; border-color: #e2e8f0 !important;">
+                            <i class="bi bi-clock-history me-1"></i> NEXO-2026-004321
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FEATURES / TRUST BADGES ===== -->
+<div class="row g-4 mt-5 justify-content-center">
+    <div class="col-md-4 col-sm-6">
+        <div class="text-center p-3">
+            <div class="stat-icon mx-auto mb-2" style="width: 48px; height: 48px; background: #f0f4f9; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-clock-history" style="color: #0A2540; font-size: 1.3rem;"></i>
+            </div>
+            <h6 class="fw-semibold text-navy mb-1" style="font-size: 0.85rem;">Real-time Updates</h6>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">Live tracking with instant status changes</p>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="text-center p-3">
+            <div class="stat-icon mx-auto mb-2" style="width: 48px; height: 48px; background: #f0f4f9; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-shield-check" style="color: #0A2540; font-size: 1.3rem;"></i>
+            </div>
+            <h6 class="fw-semibold text-navy mb-1" style="font-size: 0.85rem;">Secure Tracking</h6>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">End-to-end encrypted shipment data</p>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="text-center p-3">
+            <div class="stat-icon mx-auto mb-2" style="width: 48px; height: 48px; background: #f0f4f9; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-headset" style="color: #0A2540; font-size: 1.3rem;"></i>
+            </div>
+            <h6 class="fw-semibold text-navy mb-1" style="font-size: 0.85rem;">24/7 Support</h6>
+            <p class="text-secondary mb-0" style="font-size: 0.8rem;">Dedicated support team always available</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== QUICK TIPS / HELP SECTION ===== -->
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card border-0 bg-soft-navy" style="border-radius: 16px; border: 1px solid #e8edf5;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-start gap-3">
+                    <div style="flex-shrink: 0;">
+                        <i class="bi bi-lightbulb text-navy" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-semibold text-navy mb-1" style="font-size: 0.9rem;">Need help finding your AWB number?</h6>
+                        <p class="text-secondary mb-0" style="font-size: 0.85rem;">
+                            Your Air Waybill (AWB) number can be found on your shipping receipt, 
+                            confirmation email, or the label on your package. It's typically 10-15 digits long.
+                        </p>
+                        <a href="#" class="text-decoration-none mt-2 d-inline-block" style="color: #0A2540; font-weight: 500; font-size: 0.85rem;">
+                            Learn more <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== LOCAL STYLES FOR THIS PAGE ===== */
+    .input-group:focus-within {
+        border-color: #0A2540 !important;
+        box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.08);
+    }
+    
+    .btn:hover {
+        background: #1a3550 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(10, 37, 64, 0.15);
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    .badge:hover {
+        background: #f1f5f9 !important;
+        border-color: #cbd5e1 !important;
+    }
+    
+    .card {
+        transition: box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .display-4 {
+            font-size: 2rem;
+        }
+        .card-header .stat-icon {
+            width: 34px;
+            height: 34px;
+        }
+        .card-header .stat-icon i {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+{% endblock %}

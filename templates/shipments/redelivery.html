@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Schedule Redelivery</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <p>
+
+            AWB:
+            {{ parcel.awb_number }}
+
+        </p>
+
+        <p>
+
+            Receiver:
+            {{ parcel.receiver_name }}
+
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <button
+                class="btn btn-warning">
+
+                Schedule Redelivery
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

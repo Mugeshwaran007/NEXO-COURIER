@@ -1,0 +1,929 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Track Parcel — {{ parcel.awb_number }} | Nexo{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Tracking Page Styles - Nexo Design System */
+    :root {
+        --nx-primary: #0A2540;
+        --nx-primary-light: #2d6b9b;
+        --nx-ink: #0A2540;
+        --nx-ink-soft: #64748b;
+        --nx-surface: #ffffff;
+        --nx-bg: #f8fafc;
+        --nx-border: #e8edf5;
+        --nx-radius: 16px;
+        --nx-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    
+    .tracking-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .tracking-header {
+        margin-bottom: 2rem;
+    }
+    
+    .tracking-title {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 1.75rem;
+        color: var(--nx-ink);
+        letter-spacing: -0.01em;
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .tracking-title i {
+        color: var(--nx-primary);
+        background: rgba(10, 37, 64, 0.1);
+        padding: 10px;
+        border-radius: 14px;
+        font-size: 1.6rem;
+    }
+    
+    .tracking-subtitle {
+        font-size: 0.9rem;
+        color: var(--nx-ink-soft);
+        margin-left: 4rem;
+    }
+    
+    /* Main Grid */
+    .tracking-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 1.5rem;
+    }
+    
+    @media (max-width: 992px) {
+        .tracking-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    /* Shipment Info Card */
+    .info-card {
+        background: var(--nx-surface);
+        border-radius: var(--nx-radius);
+        border: 1px solid var(--nx-border);
+        box-shadow: var(--nx-shadow);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+    
+    .info-header {
+        background: var(--nx-surface);
+        padding: 1rem 1.5rem;
+        border-bottom: 2px solid var(--nx-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .info-header h3 {
+        font-weight: 700;
+        font-size: 1rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--nx-ink);
+    }
+    
+    .info-header h3 i {
+        color: var(--nx-primary);
+    }
+    
+    .awb-badge {
+        font-family: 'Inter', monospace;
+        font-weight: 700;
+        color: var(--nx-primary);
+        background: rgba(10, 37, 64, 0.08);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        border: 1px solid rgba(10, 37, 64, 0.05);
+    }
+    
+    .info-body {
+        padding: 1.5rem;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+    
+    @media (max-width: 640px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        background: #f8fafc;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        border: 1px solid #f0f2f5;
+    }
+    
+    .info-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: var(--nx-ink-soft);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .info-value {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--nx-ink);
+    }
+    
+    .info-value.mono {
+        font-family: 'Inter', monospace;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Status Badge */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+    
+    .status-booked { background: rgba(108, 117, 125, 0.15); color: #6c757d; }
+    .status-pickup { background: rgba(13, 202, 240, 0.15); color: #0dcaf0; }
+    .status-picked { background: rgba(25, 135, 84, 0.15); color: #198754; }
+    .status-transit { background: rgba(10, 37, 64, 0.12); color: var(--nx-primary); }
+    .status-hub { background: rgba(255, 193, 7, 0.15); color: #b8860b; }
+    .status-out { background: rgba(13, 110, 253, 0.15); color: #0d6efd; }
+    .status-delivered { background: rgba(0, 200, 150, 0.15); color: #00C896; }
+    
+    /* Progress Section */
+    .progress-card {
+        background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 50%, #2d6b9b 100%);
+        border-radius: var(--nx-radius);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+        color: rgba(255,255,255,0.7);
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .progress-bar-container {
+        background: rgba(255,255,255,0.12);
+        border-radius: 999px;
+        height: 10px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.8s ease;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 8px;
+        color: white;
+        font-size: 0.6rem;
+        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .progress-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        animation: shimmerProgress 2s infinite;
+    }
+    
+    @keyframes shimmerProgress {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .progress-fill.booked { width: 15%; background: linear-gradient(90deg, #6c757d, #8f9bb3); }
+    .progress-fill.pickup_scheduled { width: 30%; background: linear-gradient(90deg, #0dcaf0, #5ee0ff); }
+    .progress-fill.picked_up { width: 45%; background: linear-gradient(90deg, #198754, #34ce57); }
+    .progress-fill.in_transit { width: 60%; background: linear-gradient(90deg, var(--nx-primary-light), #4d8cff); }
+    .progress-fill.at_hub { width: 75%; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .progress-fill.out_for_delivery { width: 90%; background: linear-gradient(90deg, #0d6efd, #4d9eff); }
+    .progress-fill.delivered { width: 100%; background: linear-gradient(90deg, #00C896, #5ddfb8); }
+    
+    .current-status-text {
+        color: rgba(255,255,255,0.9);
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .current-status-text i {
+        font-size: 0.5rem;
+        color: #00C896;
+    }
+    
+    /* Timeline */
+    .timeline-card {
+        background: var(--nx-surface);
+        border-radius: var(--nx-radius);
+        border: 1px solid var(--nx-border);
+        box-shadow: var(--nx-shadow);
+        overflow: hidden;
+    }
+    
+    .timeline-header {
+        background: var(--nx-surface);
+        padding: 1rem 1.5rem;
+        border-bottom: 2px solid var(--nx-border);
+    }
+    
+    .timeline-header h4 {
+        font-weight: 700;
+        font-size: 1rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--nx-ink);
+    }
+    
+    .timeline-header h4 i {
+        color: var(--nx-primary);
+    }
+    
+    .timeline-body {
+        padding: 1.5rem;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        padding-bottom: 1.5rem;
+        border-left: 2px solid var(--nx-border);
+        margin-left: 0.5rem;
+    }
+    
+    .timeline-item:last-child {
+        padding-bottom: 0;
+        border-left-color: transparent;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        left: -8px;
+        top: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--nx-surface);
+        border: 2px solid var(--nx-border);
+        transition: all 0.3s ease;
+    }
+    
+    .timeline-dot.completed {
+        background: #00C896;
+        border-color: #00C896;
+        box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.15);
+    }
+    
+    .timeline-dot.current {
+        background: var(--nx-primary);
+        border-color: var(--nx-primary);
+        box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.15);
+        animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.15); }
+        50% { box-shadow: 0 0 0 8px rgba(10, 37, 64, 0.05); }
+    }
+    
+    .timeline-status {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--nx-ink);
+        margin-bottom: 0.15rem;
+    }
+    
+    .timeline-location {
+        font-size: 0.8rem;
+        color: var(--nx-ink-soft);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .timeline-time {
+        font-size: 0.7rem;
+        color: var(--nx-ink-soft);
+        margin-top: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    /* Sidebar Cards */
+    .sidebar-card {
+        background: var(--nx-surface);
+        border-radius: var(--nx-radius);
+        border: 1px solid var(--nx-border);
+        box-shadow: var(--nx-shadow);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+    
+    .sidebar-header {
+        background: var(--nx-surface);
+        padding: 1rem 1.25rem;
+        border-bottom: 2px solid var(--nx-border);
+    }
+    
+    .sidebar-header h4 {
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--nx-ink);
+    }
+    
+    .sidebar-header h4 i {
+        color: var(--nx-primary);
+    }
+    
+    .sidebar-body {
+        padding: 1.25rem;
+    }
+    
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: none;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .action-primary {
+        background: linear-gradient(135deg, var(--nx-primary), var(--nx-primary-light));
+        color: white;
+        border: none;
+    }
+    
+    .action-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(10, 37, 64, 0.25);
+        color: white;
+    }
+    
+    .action-secondary {
+        background: var(--nx-surface);
+        border: 2px solid var(--nx-border);
+        color: var(--nx-ink);
+    }
+    
+    .action-secondary:hover {
+        border-color: var(--nx-primary);
+        background: rgba(10, 37, 64, 0.04);
+        color: var(--nx-primary);
+    }
+    
+    .live-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(0, 200, 150, 0.06);
+        border-radius: 10px;
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        border: 1px solid rgba(0, 200, 150, 0.1);
+        color: var(--nx-ink-soft);
+    }
+    
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        background: #00C896;
+        border-radius: 50%;
+        animation: liveBlink 1s infinite;
+    }
+    
+    @keyframes liveBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+    
+    #connectionStatus {
+        font-weight: 600;
+        color: #00C896;
+        margin-left: auto;
+    }
+    
+    /* Toast Message */
+    .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #0A2540;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 60px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        pointer-events: none;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .toast-msg.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 2rem;
+        color: var(--nx-ink-soft);
+    }
+    
+    .empty-state i {
+        font-size: 2.5rem;
+        opacity: 0.4;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .empty-state p {
+        margin-bottom: 0.25rem;
+    }
+    
+    .empty-state .small {
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .tracking-title {
+            font-size: 1.4rem;
+        }
+        .tracking-subtitle {
+            margin-left: 0;
+        }
+        .tracking-grid {
+            gap: 1rem;
+        }
+        .info-body {
+            padding: 1rem;
+        }
+        .info-grid {
+            gap: 0.75rem;
+        }
+        .info-item {
+            padding: 0.5rem 0.75rem;
+        }
+        .progress-card {
+            padding: 1rem;
+        }
+        .timeline-body {
+            padding: 1rem;
+        }
+        .sidebar-body {
+            padding: 1rem;
+        }
+        .toast-msg {
+            width: 90%;
+            text-align: center;
+            font-size: 0.8rem;
+            padding: 12px 20px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .info-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .awb-badge {
+            font-size: 0.7rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        .action-buttons {
+            gap: 0.5rem;
+        }
+        .action-btn {
+            padding: 0.6rem;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<div class="tracking-container">
+    
+    <!-- Header -->
+    <div class="tracking-header">
+        <h2 class="tracking-title">
+            <i class="bi bi-geo-alt"></i>
+            Track Your Parcel
+        </h2>
+        <p class="tracking-subtitle">
+            Real-time tracking updates for your shipment
+        </p>
+    </div>
+    
+    <div class="tracking-grid">
+        
+        <!-- Left Column - Main Content -->
+        <div>
+            <!-- Shipment Information Card -->
+            <div class="info-card">
+                <div class="info-header">
+                    <h3>
+                        <i class="bi bi-box-seam"></i>
+                        Shipment Details
+                    </h3>
+                    <span class="awb-badge">
+                        <i class="bi bi-upc-scan"></i> {{ parcel.awb_number }}
+                    </span>
+                </div>
+                <div class="info-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-upc-scan"></i> AWB Number
+                            </div>
+                            <div class="info-value mono">{{ parcel.awb_number }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-person"></i> Receiver Name
+                            </div>
+                            <div class="info-value">{{ parcel.receiver_name }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-telephone"></i> Phone Number
+                            </div>
+                            <div class="info-value">{{ parcel.receiver_phone }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-currency-rupee"></i> Charge / COD
+                            </div>
+                            <div class="info-value">₹{{ parcel.charge|default:"0.00" }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-calendar"></i> Booking Date
+                            </div>
+                            <div class="info-value">{{ parcel.created_at|date:"d M Y, h:i A" }}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="bi bi-shop"></i> Shipper
+                            </div>
+                            <div class="info-value">Nexo Logistics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress Card -->
+            <div class="progress-card">
+                <div class="progress-label">
+                    <span>Shipment Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="progressFill">
+                        <span id="progressValue"></span>
+                    </div>
+                </div>
+                <div class="current-status-text">
+                    <i class="bi bi-circle-fill"></i>
+                    Current Status: 
+                    <strong id="currentStatus">{{ parcel.get_status_display|default:parcel.status }}</strong>
+                </div>
+            </div>
+            
+            <!-- Tracking Timeline -->
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <h4>
+                        <i class="bi bi-clock-history"></i>
+                        Tracking History
+                    </h4>
+                </div>
+                <div class="timeline-body" id="timelineBody">
+                    {% for event in events %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot 
+                            {% if forloop.first %}current{% elif forloop.counter <= events|length|add:-1 %}completed{% endif %}">
+                        </div>
+                        <div class="timeline-status">
+                            {{ event.get_status_display|default:event.status }}
+                        </div>
+                        <div class="timeline-location">
+                            <i class="bi bi-geo-alt-fill"></i> {{ event.location|default:"Nexo Facility" }}
+                        </div>
+                        <div class="timeline-time">
+                            <i class="bi bi-calendar3"></i> {{ event.timestamp|date:"d M Y, h:i A" }}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No tracking history available yet.</p>
+                        <p class="small">Tracking updates will appear once the shipment is processed.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Sidebar -->
+        <div>
+            <!-- Quick Actions -->
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <h4>
+                        <i class="bi bi-lightning-charge"></i>
+                        Quick Actions
+                    </h4>
+                </div>
+                <div class="sidebar-body">
+                    <div class="action-buttons">
+                        <a href="/shipments/{{ parcel.awb_number }}/waybill/" class="action-btn action-secondary">
+                            <i class="bi bi-receipt"></i> View Waybill
+                        </a>
+                        <a href="/shipments/{{ parcel.awb_number }}/redelivery/" class="action-btn action-secondary">
+                            <i class="bi bi-calendar-plus"></i> Schedule Redelivery
+                        </a>
+                        <a href="/contact/?awb={{ parcel.awb_number }}" class="action-btn action-primary">
+                            <i class="bi bi-headset"></i> Contact Support
+                        </a>
+                    </div>
+                    
+                    <!-- Live Tracking Status -->
+                    <div class="live-indicator" id="liveIndicator">
+                        <span class="live-dot"></span>
+                        <span>Live Tracking Active</span>
+                        <span id="connectionStatus">● Connected</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Delivery Partner Info (if available) -->
+            {% if delivery_partner %}
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <h4>
+                        <i class="bi bi-person-badge"></i>
+                        Delivery Partner
+                    </h4>
+                </div>
+                <div class="sidebar-body">
+                    <div class="info-item" style="margin-bottom: 0.75rem;">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">{{ delivery_partner.name }}</div>
+                    </div>
+                    <div class="info-item" style="margin-bottom: 0.75rem;">
+                        <div class="info-label">Vehicle</div>
+                        <div class="info-value">{{ delivery_partner.vehicle }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Contact</div>
+                        <div class="info-value mono">
+                            <a href="tel:{{ delivery_partner.phone }}" style="color: var(--nx-primary); text-decoration: none;">
+                                <i class="bi bi-telephone-fill"></i> {{ delivery_partner.phone }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Need Help Card -->
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <h4>
+                        <i class="bi bi-question-circle"></i>
+                        Need Assistance?
+                    </h4>
+                </div>
+                <div class="sidebar-body">
+                    <p style="font-size: 0.8rem; margin-bottom: 0.75rem; color: var(--nx-ink-soft);">
+                        Have questions about your shipment? Our support team is here to help.
+                    </p>
+                    <a href="/contact/?awb={{ parcel.awb_number }}" class="action-btn action-secondary" style="width: 100%; text-align: center;">
+                        <i class="bi bi-chat-dots"></i> Chat with Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+    function showToast(message, duration = 3000) {
+        const toast = document.getElementById('toastMsg');
+        toast.innerText = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, duration);
+    }
+    
+    // Progress bar mapping
+    function getProgressWidth(status) {
+        const statusMap = {
+            'BOOKED': 15,
+            'PICKUP_SCHEDULED': 30,
+            'PICKED_UP': 45,
+            'IN_TRANSIT': 60,
+            'AT_HUB': 75,
+            'OUT_FOR_DELIVERY': 90,
+            'DELIVERED': 100
+        };
+        return statusMap[status] || 15;
+    }
+    
+    function getProgressClass(status) {
+        return status.toLowerCase().replace(/_/g, '_');
+    }
+    
+    // Update progress bar
+    const currentStatus = "{{ parcel.status }}";
+    const progressWidth = getProgressWidth(currentStatus);
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+    
+    if (progressFill) {
+        progressFill.style.width = progressWidth + '%';
+        progressFill.classList.add(getProgressClass(currentStatus));
+        progressPercent.innerText = progressWidth + '%';
+    }
+    
+    // WebSocket Connection for Real-time Updates
+    const awb = "{{ parcel.awb_number }}";
+    let socket = null;
+    let reconnectAttempts = 0;
+    const maxReconnectAttempts = 5;
+    
+    function connectWebSocket() {
+        const protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
+        const socketUrl = protocol + window.location.host + "/ws/track/" + awb + "/";
+        
+        try {
+            socket = new WebSocket(socketUrl);
+            
+            socket.onopen = function() {
+                console.log("WebSocket connected for AWB:", awb);
+                reconnectAttempts = 0;
+                const indicator = document.getElementById('connectionStatus');
+                if (indicator) {
+                    indicator.innerHTML = '● Connected';
+                    indicator.style.color = '#00C896';
+                }
+                showToast('🔌 Live tracking connected', 1500);
+            };
+            
+            socket.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                console.log("Update received:", data);
+                
+                showToast(`📦 Status Updated: ${data.status}`, 3000);
+                
+                // Update progress bar
+                const newWidth = getProgressWidth(data.status);
+                progressFill.style.width = newWidth + '%';
+                progressPercent.innerText = newWidth + '%';
+                
+                // Update current status text
+                const statusElement = document.getElementById('currentStatus');
+                if (statusElement) {
+                    statusElement.innerText = data.status_display || data.status;
+                }
+                
+                // Reload to show new timeline event
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            };
+            
+            socket.onclose = function(event) {
+                console.log("WebSocket disconnected");
+                const indicator = document.getElementById('connectionStatus');
+                if (indicator) {
+                    indicator.innerHTML = '● Reconnecting...';
+                    indicator.style.color = '#f59e0b';
+                }
+                
+                // Attempt to reconnect
+                if (reconnectAttempts < maxReconnectAttempts) {
+                    reconnectAttempts++;
+                    setTimeout(connectWebSocket, 3000 * reconnectAttempts);
+                } else {
+                    if (indicator) {
+                        indicator.innerHTML = '● Offline';
+                        indicator.style.color = '#ef4444';
+                    }
+                }
+            };
+            
+            socket.onerror = function(error) {
+                console.error("WebSocket error:", error);
+            };
+            
+        } catch (e) {
+            console.error("WebSocket connection failed:", e);
+        }
+    }
+    
+    // Initialize WebSocket connection
+    connectWebSocket();
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.close();
+        }
+    });
+    
+    // Copy AWB to clipboard (optional feature)
+    function copyAWB() {
+        navigator.clipboard.writeText(awb).then(() => {
+            showToast('✅ AWB number copied to clipboard', 1500);
+        });
+    }
+    
+    console.log("Tracking page loaded for AWB:", awb);
+</script>
+
+{% endblock %}

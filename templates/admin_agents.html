@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Admin Agents</h2>
+
+<table class="table">
+
+<tr>
+
+<th>AWB</th>
+<th>Delivered</th>
+
+</tr>
+
+{% for a in assignments %}
+
+<tr>
+
+<td>{{ a.parcel.awb_number }}</td>
+
+<td>{{ a.is_delivered }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

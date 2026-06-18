@@ -1,0 +1,445 @@
+<!-- csslint ignore -->
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-box-seam" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    My Shipments
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    Track and manage all your shipments in one place
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0 d-flex gap-2 flex-wrap">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-box-seam me-1"></i> Total: {{ parcels|length }}
+        </span>
+        <a href="/book-parcel/" class="btn" 
+           style="background: #0A2540; color: white; border-radius: 12px; padding: 10px 24px; font-weight: 600; font-size: 0.85rem; border: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="bi bi-plus-circle"></i> New Shipment
+        </a>
+    </div>
+</div>
+
+<!-- ===== FILTER BAR ===== -->
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 14px; overflow: hidden;">
+    <div class="card-body p-3">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-funnel" style="color: #64748b;"></i>
+                <span style="font-size: 0.85rem; color: #475569; font-weight: 500;">Filter:</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm filter-btn active" style="background: #0A2540; color: white; border-radius: 30px; padding: 4px 16px; font-weight: 500; font-size: 0.75rem; border: none;">All</button>
+                <button class="btn btn-sm filter-btn" style="background: #f8fafc; color: #475569; border: 1px solid #e8edf5; border-radius: 30px; padding: 4px 16px; font-weight: 500; font-size: 0.75rem;">Pending</button>
+                <button class="btn btn-sm filter-btn" style="background: #f8fafc; color: #475569; border: 1px solid #e8edf5; border-radius: 30px; padding: 4px 16px; font-weight: 500; font-size: 0.75rem;">In Transit</button>
+                <button class="btn btn-sm filter-btn" style="background: #f8fafc; color: #475569; border: 1px solid #e8edf5; border-radius: 30px; padding: 4px 16px; font-weight: 500; font-size: 0.75rem;">Delivered</button>
+                <button class="btn btn-sm filter-btn" style="background: #f8fafc; color: #475569; border: 1px solid #e8edf5; border-radius: 30px; padding: 4px 16px; font-weight: 500; font-size: 0.75rem;">Cancelled</button>
+            </div>
+            <div class="ms-auto">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-search" style="color: #94a3b8;"></i>
+                    <input type="text" placeholder="Search AWB..." style="border: none; background: transparent; outline: none; font-size: 0.85rem; padding: 4px 8px; border-bottom: 2px solid #e8edf5; width: 150px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .progress-mini {
+        height: 8px;
+        border-radius: 6px;
+        background: #f0f2f5;
+        overflow: hidden;
+        min-width: 120px;
+        position: relative;
+    }
+
+    .progress-mini-fill {
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #0A2540, #2d6b9b);
+        transition: width 0.6s ease;
+        position: relative;
+    }
+    
+    .progress-mini-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    /* Status badge styles */
+    .badge-status {
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    .badge-status i {
+        font-size: 0.7rem;
+    }
+    
+    .badge-delivered {
+        background: #f0fdf4;
+        color: #166534;
+    }
+    
+    .badge-transit {
+        background: #eef2ff;
+        color: #0A2540;
+    }
+    
+    .badge-pending {
+        background: #fefce8;
+        color: #92400e;
+    }
+    
+    .badge-cancelled {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+    
+    .badge-out-for-delivery {
+        background: #e0f2fe;
+        color: #075985;
+    }
+    
+    .badge-default {
+        background: #f1f5f9;
+        color: #475569;
+    }
+    
+    /* Table styles */
+    .table tbody tr {
+        transition: background 0.2s ease;
+        cursor: pointer;
+    }
+    
+    .table tbody tr:hover {
+        background: #f8fafc !important;
+    }
+    
+    .table tbody tr:last-child {
+        border-bottom: none;
+    }
+    
+    /* Filter button styles */
+    .filter-btn {
+        transition: all 0.2s ease;
+    }
+    
+    .filter-btn:hover {
+        background: #0A2540 !important;
+        color: white !important;
+        border-color: #0A2540 !important;
+    }
+    
+    /* Progress text styles */
+    .progress-text-complete {
+        color: #166534;
+    }
+    
+    .progress-text-almost {
+        color: #92400e;
+    }
+    
+    .progress-text-ontheway {
+        color: #075985;
+    }
+    
+    .progress-text-processing {
+        color: #64748b;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+        }
+        .progress-mini {
+            min-width: 80px;
+        }
+        .d-flex.flex-wrap.align-items-center.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .table td, .table th {
+            padding: 10px 12px !important;
+        }
+        .progress-mini {
+            min-width: 60px;
+        }
+        .filter-bar .d-flex {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<!-- ===== SHIPMENTS TABLE ===== -->
+<div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden;">
+    <div class="card-body p-0">
+        {% if parcels %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" style="margin-bottom: 0;">
+                    <thead style="background: #f8fafc; border-bottom: 2px solid #f0f2f5;">
+                        <tr>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Image</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">AWB Number</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Receiver</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Status</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Progress</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: right;">Charge</th>
+                            <th style="padding: 16px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for parcel in parcels %}
+                            <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.15s;">
+                                <!-- Image -->
+                                <td style="padding: 16px 20px;">
+                                    {% if parcel.parcel_image %}
+                                        <img src="{{ parcel.parcel_image.url }}" 
+                                             alt="Parcel Image" 
+                                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 12px; border: 2px solid #f0f2f5;">
+                                    {% else %}
+                                        <div style="width: 60px; height: 60px; background: #f0f4f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 2px solid #f0f2f5;">
+                                            <i class="bi bi-box" style="color: #94a3b8; font-size: 1.4rem;"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                
+                                <!-- AWB Number -->
+                                <td style="padding: 16px 20px;">
+                                    <div style="font-weight: 600; color: #0A2540; font-size: 0.9rem;">{{ parcel.awb_number }}</div>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-calendar3 me-1"></i> {{ parcel.created_at|date:"M d, Y" }}
+                                    </small>
+                                </td>
+                                
+                                <!-- Receiver -->
+                                <td style="padding: 16px 20px;">
+                                    <div style="font-weight: 500; color: #1e293b; font-size: 0.9rem;">{{ parcel.receiver_name }}</div>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-geo-alt me-1"></i> {{ parcel.destination|default:"N/A" }}
+                                    </small>
+                                </td>
+                                
+                                <!-- Status -->
+                                <td style="padding: 16px 20px;">
+                                    {% if parcel.status == 'DELIVERED' %}
+                                        <span class="badge-status badge-delivered">
+                                            <i class="bi bi-check-circle-fill"></i> Delivered
+                                        </span>
+                                    {% elif parcel.status == 'IN_TRANSIT' %}
+                                        <span class="badge-status badge-transit">
+                                            <i class="bi bi-truck"></i> In Transit
+                                        </span>
+                                    {% elif parcel.status == 'PENDING' %}
+                                        <span class="badge-status badge-pending">
+                                            <i class="bi bi-clock"></i> Pending
+                                        </span>
+                                    {% elif parcel.status == 'CANCELLED' %}
+                                        <span class="badge-status badge-cancelled">
+                                            <i class="bi bi-x-circle"></i> Cancelled
+                                        </span>
+                                    {% elif parcel.status == 'OUT_FOR_DELIVERY' %}
+                                        <span class="badge-status badge-out-for-delivery">
+                                            <i class="bi bi-bicycle"></i> Out for Delivery
+                                        </span>
+                                    {% else %}
+                                        <span class="badge-status badge-default">
+                                            {{ parcel.get_status_display|default:parcel.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                
+                                <!-- Progress -->
+                                <td style="padding: 16px 20px; min-width: 160px;">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="progress-mini flex-grow-1">
+                                            <!-- stylelint-disable -->
+                                            <div class="progress-mini-fill" style="width: {{ parcel.progress_percent }}%;"></div>
+                                            <!-- stylelint-enable -->
+                                        </div>
+                                        <span style="font-weight: 600; color: #0A2540; font-size: 0.85rem; min-width: 44px; text-align: right;">
+                                            {{ parcel.progress_percent }}%
+                                        </span>
+                                    </div>
+                                    <small class="text-secondary" style="font-size: 0.65rem;">
+                                        {% if parcel.progress_percent == 100 %}
+                                            <i class="bi bi-check-circle-fill text-success me-1"></i> Complete
+                                        {% elif parcel.progress_percent >= 70 %}
+                                            <i class="bi bi-hourglass-split me-1"></i> Almost there
+                                        {% elif parcel.progress_percent >= 30 %}
+                                            <i class="bi bi-truck me-1"></i> On the way
+                                        {% else %}
+                                            <i class="bi bi-clock me-1"></i> Processing
+                                        {% endif %}
+                                    </small>
+                                </td>
+                                
+                                <!-- Charge -->
+                                <td style="padding: 16px 20px; text-align: right;">
+                                    <div style="font-weight: 700; color: #0A2540; font-size: 1.1rem;">₹{{ parcel.charge }}</div>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-receipt me-1"></i> Paid
+                                    </small>
+                                </td>
+                                
+                                <!-- Action -->
+                                <td style="padding: 16px 20px; text-align: center;">
+                                    <a href="/shipments/{{ parcel.awb_number }}/" 
+                                       class="btn" 
+                                       style="background: #f8fafc; color: #0A2540; border: 1px solid #e8edf5; border-radius: 10px; padding: 6px 16px; font-weight: 500; font-size: 0.8rem; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Table Footer -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border-top" style="border-color: #f0f2f5; background: #fafbfc;">
+                <small class="text-secondary" style="font-size: 0.8rem;">
+                    <i class="bi bi-info-circle me-1"></i> Showing {{ parcels|length }} shipment(s)
+                </small>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-sm" style="background: #0A2540; color: white; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem; border: none;">1</button>
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">2</button>
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">3</button>
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <div style="width: 100px; height: 100px; background: #f0f4f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                    <i class="bi bi-box" style="color: #94a3b8; font-size: 3rem;"></i>
+                </div>
+                <h5 class="fw-semibold text-navy mb-2">No Shipments Found</h5>
+                <p class="text-secondary mb-4" style="font-size: 0.95rem; max-width: 400px; margin: 0 auto;">
+                    You haven't booked any shipments yet. Start shipping with NEXO today!
+                </p>
+                <a href="/book-parcel/" class="btn" 
+                   style="background: #0A2540; color: white; border-radius: 12px; padding: 12px 32px; font-weight: 600; font-size: 0.95rem; border: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="bi bi-plus-circle"></i> Book Your First Parcel
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ===== QUICK ACTIONS ===== -->
+<div class="row g-3 mt-3">
+    <div class="col-md-4">
+        <div class="card border-0" style="border-radius: 14px; border: 1px solid #e8edf5; background: #f8fafc;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-truck" style="color: #0A2540; font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #475569;">Track Shipment</span>
+                        <br>
+                        <a href="/track/" class="text-decoration-none fw-semibold" style="color: #0A2540; font-size: 0.9rem;">
+                            Enter AWB Number <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0" style="border-radius: 14px; border: 1px solid #e8edf5; background: #f8fafc;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-headset" style="color: #0A2540; font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #475569;">Need Help?</span>
+                        <br>
+                        <a href="/contact/" class="text-decoration-none fw-semibold" style="color: #0A2540; font-size: 0.9rem;">
+                            Contact Support <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0" style="border-radius: 14px; border: 1px solid #e8edf5; background: #f8fafc;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-file-pdf" style="color: #0A2540; font-size: 1.4rem;"></i>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #475569;">Export Data</span>
+                        <br>
+                        <a href="#" class="text-decoration-none fw-semibold" style="color: #0A2540; font-size: 0.9rem;">
+                            Download Report <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // Filter buttons functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(function(b) {
+                    b.style.background = '#f8fafc';
+                    b.style.color = '#475569';
+                    b.style.border = '1px solid #e8edf5';
+                });
+                this.style.background = '#0A2540';
+                this.style.color = 'white';
+                this.style.border = 'none';
+            });
+        });
+    });
+</script>
+
+{% endblock %}

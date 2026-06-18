@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Hub Processing</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Parcel</label>
+
+    <select
+        name="parcel"
+        class="form-control">
+
+        {% for parcel in parcels %}
+
+        <option
+            value="{{ parcel.awb_number }}">
+
+            {{ parcel.awb_number }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <label>Status</label>
+
+    <select
+        name="status"
+        class="form-control">
+
+        <option>PICKED_UP</option>
+
+        <option>IN_TRANSIT</option>
+
+        <option>AT_HUB</option>
+
+        <option>OUT_FOR_DELIVERY</option>
+
+    </select>
+
+    <br>
+
+    <button
+        class="btn btn-primary">
+
+        Update Status
+
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,517 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-person" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    My Profile
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    Manage your personal information and account settings
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-shield-check me-1"></i> Verified Account
+        </span>
+    </div>
+</div>
+
+<!-- ===== MESSAGES ===== -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-dismissible fade show shadow-sm" 
+             style="border-radius: 14px; border: none; padding: 1rem 1.5rem;">
+            <div class="d-flex align-items-center gap-2">
+                {% if message.tags == 'success' %}
+                    <i class="bi bi-check-circle-fill" style="color: #22c55e; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #166534;">{{ message }}</span>
+                {% elif message.tags == 'error' %}
+                    <i class="bi bi-exclamation-circle-fill" style="color: #ef4444; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #991b1b;">{{ message }}</span>
+                {% else %}
+                    <i class="bi bi-info-circle-fill" style="color: #f59e0b; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #92400e;">{{ message }}</span>
+                {% endif %}
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row g-4">
+    
+    <!-- ===== LEFT COLUMN: PROFILE CARD ===== -->
+    <div class="col-lg-4 col-md-12">
+        
+        <!-- Profile Card -->
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden; text-align: center;">
+            <div class="card-body p-4">
+                <!-- Profile Photo -->
+                {% if user.profile_photo %}
+                    <img src="{{ user.profile_photo.url }}" 
+                         class="rounded-circle img-thumbnail mb-3"
+                         width="140" height="140"
+                         style="object-fit: cover; border: 4px solid #f0f2f5; border-radius: 50%;">
+                {% else %}
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                         style="width: 140px; height: 140px; background: linear-gradient(135deg, #0A2540, #2d6b9b); color: white; font-size: 3.5rem; font-weight: 700; border: 4px solid #f0f2f5;">
+                        {{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+                
+                <!-- Name & Role -->
+                <h5 class="fw-bold text-navy mb-0">{{ user.first_name }} {{ user.last_name }}</h5>
+                <p class="text-secondary mb-2" style="font-size: 0.9rem;">{{ user.get_role_display }}</p>
+                
+                <!-- Membership Tier -->
+                <span class="badge" style="background: #fefce8; color: #92400e; padding: 6px 20px; border-radius: 30px; font-weight: 600; font-size: 0.75rem; border: 1px solid #fde68a;">
+                    <i class="bi bi-star-fill me-1" style="color: #f59e0b;"></i> {{ membership_tier }}
+                </span>
+                
+                <!-- Member Since -->
+                <div class="mt-3 pt-3 border-top" style="border-color: #f0f2f5;">
+                    <p class="text-secondary mb-0" style="font-size: 0.8rem;">
+                        <i class="bi bi-calendar3 me-1"></i> Member since {{ member_since|date:"d M Y" }}
+                    </p>
+                    <p class="text-secondary mb-0" style="font-size: 0.75rem;">
+                        <i class="bi bi-clock me-1"></i> {{ membership_days }} days active
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Help & Support Card -->
+        <div class="card border-0 shadow-sm mt-3" style="border-radius: 20px; overflow: hidden;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div style="width: 32px; height: 32px; background: #eef2ff; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-headset" style="color: #0A2540; font-size: 1rem;"></i>
+                    </div>
+                    <h6 class="fw-bold text-navy mb-0" style="font-size: 0.95rem;">Need Help?</h6>
+                </div>
+                <p class="text-secondary" style="font-size: 0.85rem;">
+                    Have a question about your account, an order, or a complaint?
+                </p>
+                <a href="/contact/" class="btn w-100 mb-2" 
+                   style="background: #f8fafc; color: #0A2540; border: 2px solid #e8edf5; border-radius: 12px; padding: 10px; font-weight: 600; font-size: 0.85rem; transition: all 0.3s ease;">
+                    <i class="bi bi-chat-dots me-1"></i> Help &amp; Support
+                </a>
+                <a href="tel:+916374173440" class="btn w-100" 
+                   style="background: #0A2540; color: white; border-radius: 12px; padding: 10px; font-weight: 600; font-size: 0.85rem; border: none; transition: all 0.3s ease;">
+                    <i class="bi bi-telephone me-1"></i> Call Support
+                </a>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="row g-2 mt-3">
+            <div class="col-6">
+                <div class="card border-0 shadow-sm" style="border-radius: 14px;">
+                    <div class="card-body p-3 text-center">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #0A2540;">{{ total_shipments|default:"0" }}</span>
+                        <p class="text-secondary mb-0" style="font-size: 0.75rem;">Total Shipments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card border-0 shadow-sm" style="border-radius: 14px;">
+                    <div class="card-body p-3 text-center">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #22c55e;">{{ delivered_shipments|default:"0" }}</span>
+                        <p class="text-secondary mb-0" style="font-size: 0.75rem;">Delivered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== RIGHT COLUMN: FORMS ===== -->
+    <div class="col-lg-8 col-md-12">
+        
+        <!-- Personal Details -->
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Personal Details</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Update your personal information</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="personal_details">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                <i class="bi bi-person me-1"></i> First Name
+                            </label>
+                            <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                    <i class="bi bi-person" style="font-size: 1rem;"></i>
+                                </span>
+                                {{ edit_form.first_name }}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                <i class="bi bi-person me-1"></i> Last Name
+                            </label>
+                            <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                    <i class="bi bi-person" style="font-size: 1rem;"></i>
+                                </span>
+                                {{ edit_form.last_name }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-envelope me-1"></i> Email
+                            <span class="text-secondary" style="font-weight: 400; font-size: 0.75rem;">(cannot be changed)</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; background: #f8fafc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-envelope" style="font-size: 1rem;"></i>
+                            </span>
+                            <input type="email" class="form-control border-0 bg-transparent" value="{{ user.email }}" disabled style="padding: 12px 10px; font-size: 0.95rem; color: #94a3b8;">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-telephone me-1"></i> Phone Number
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-telephone" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ edit_form.phone }}
+                        </div>
+                    </div>
+                    
+                    {% if address_form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                <i class="bi bi-geo-alt me-1"></i> Address
+                            </label>
+                            <div style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                {{ address_form.address }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                    <i class="bi bi-building me-1"></i> City
+                                </label>
+                                <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                    <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                        <i class="bi bi-building" style="font-size: 1rem;"></i>
+                                    </span>
+                                    {{ address_form.city }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                    <i class="bi bi-mailbox me-1"></i> Pincode
+                                </label>
+                                <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                    <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                        <i class="bi bi-mailbox" style="font-size: 1rem;"></i>
+                                    </span>
+                                    {{ address_form.pincode }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-image me-1"></i> Profile Photo
+                        </label>
+                        {{ edit_form.profile_photo }}
+                        <small class="text-secondary d-block mt-1" style="font-size: 0.7rem;">
+                            <i class="bi bi-info-circle me-1"></i> Upload a square image (recommended size: 400x400px)
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn" 
+                            style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); 
+                                   color: white; 
+                                   border-radius: 12px; 
+                                   padding: 12px 32px; 
+                                   font-weight: 600; 
+                                   font-size: 0.95rem; 
+                                   border: none; 
+                                   transition: all 0.3s ease;
+                                   display: inline-flex;
+                                   align-items: center;
+                                   gap: 8px;">
+                        <i class="bi bi-check2-circle"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Security - Change Password -->
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #dc2626; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Security</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Change your password securely</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <div class="alert" style="background: #fefce8; border-radius: 12px; border: 1px solid #fde68a; padding: 1rem 1.5rem;">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="bi bi-shield-lock" style="color: #92400e; font-size: 1.2rem; margin-top: 2px;"></i>
+                        <div>
+                            <p class="mb-0" style="font-size: 0.85rem; color: #92400e;">
+                                <strong>Security Notice:</strong> Changing your password requires a one-time code sent to your registered email address 
+                                (<strong>{{ user.email }}</strong>).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Step 1: Request OTP -->
+                    <div class="col-md-6">
+                        <div class="p-3" style="background: #f8fafc; border-radius: 14px; height: 100%;">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge" style="background: #0A2540; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">1</span>
+                                <h6 class="fw-semibold text-navy mb-0" style="font-size: 0.9rem;">Request OTP</h6>
+                            </div>
+                            
+                            <form method="post" action="/profile/password/request-otp/">
+                                {% csrf_token %}
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.8rem;">
+                                        <i class="bi bi-lock me-1"></i> Current Password
+                                    </label>
+                                    <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                            <i class="bi bi-lock" style="font-size: 1rem;"></i>
+                                        </span>
+                                        {{ password_change_otp_form.current_password }}
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn w-100" 
+                                        style="background: #f59e0b; color: white; border-radius: 12px; padding: 10px; font-weight: 600; font-size: 0.85rem; border: none; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                                    <i class="bi bi-envelope"></i> Send OTP to Email
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Confirm OTP & New Password -->
+                    <div class="col-md-6">
+                        <div class="p-3" style="background: #f8fafc; border-radius: 14px; height: 100%;">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge" style="background: #0A2540; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">2</span>
+                                <h6 class="fw-semibold text-navy mb-0" style="font-size: 0.9rem;">Verify &amp; Update</h6>
+                            </div>
+                            
+                            <form method="post" action="/profile/password/confirm/">
+                                {% csrf_token %}
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.8rem;">
+                                        <i class="bi bi-shield-check me-1"></i> OTP
+                                    </label>
+                                    <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                            <i class="bi bi-shield-check" style="font-size: 1rem;"></i>
+                                        </span>
+                                        {{ password_change_confirm_form.otp }}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.8rem;">
+                                        <i class="bi bi-lock me-1"></i> New Password
+                                    </label>
+                                    <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                            <i class="bi bi-lock" style="font-size: 1rem;"></i>
+                                        </span>
+                                        {{ password_change_confirm_form.new_password1 }}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" style="color: #0A2540; font-size: 0.8rem;">
+                                        <i class="bi bi-shield-check me-1"></i> Confirm Password
+                                    </label>
+                                    <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                            <i class="bi bi-shield-check" style="font-size: 1rem;"></i>
+                                        </span>
+                                        {{ password_change_confirm_form.new_password2 }}
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn w-100" 
+                                        style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); 
+                                               color: white; 
+                                               border-radius: 12px; 
+                                               padding: 10px; 
+                                               font-weight: 600; 
+                                               font-size: 0.85rem; 
+                                               border: none; 
+                                               transition: all 0.3s ease;
+                                               display: inline-flex;
+                                               align-items: center;
+                                               justify-content: center;
+                                               gap: 6px;">
+                                    <i class="bi bi-check2-circle"></i> Update Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<style>
+    /* ===== FORM STYLES ===== */
+    .input-group {
+        transition: all 0.3s ease !important;
+    }
+    
+    .input-group:focus-within {
+        border-color: #0A2540 !important;
+        box-shadow: 0 0 0 4px rgba(10, 37, 64, 0.06);
+        transform: scale(1.01);
+    }
+    
+    /* Django form field styling */
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        padding: 12px 10px;
+        font-size: 0.95rem;
+        outline: none;
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        width: 100%;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+        outline: none;
+        box-shadow: none;
+    }
+    
+    /* Textarea specific */
+    textarea {
+        padding: 12px 14px !important;
+        font-size: 0.95rem;
+        outline: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        width: 100%;
+        min-height: 80px;
+        resize: vertical;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    textarea:focus {
+        outline: none;
+    }
+    
+    /* File input styling */
+    input[type="file"] {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        border: 2px dashed #e8edf5;
+        border-radius: 12px;
+        width: 100%;
+        background: #fafbfc;
+        transition: all 0.3s ease;
+    }
+    
+    input[type="file"]:hover {
+        border-color: #0A2540;
+        background: #f8fafc;
+    }
+    
+    /* Button hover effects */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    /* Card hover effect */
+    .card {
+        transition: box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* Alert dismiss */
+    .alert-dismissible .btn-close {
+        padding: 1.25rem 1.25rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+        .row.g-4 {
+            --bs-gutter-y: 1rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-6.mb-3 {
+            margin-bottom: 1rem !important;
+        }
+        .profile-photo-container {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+
+{% endblock %}

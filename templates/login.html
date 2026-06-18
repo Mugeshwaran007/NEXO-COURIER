@@ -1,0 +1,412 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== LOGIN SECTION WITH SPLIT LAYOUT ===== -->
+<div class="row g-0 align-items-stretch" style="min-height: 80vh;">
+    
+    <!-- Left Side: Branding / Visual -->
+    <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center" 
+         style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 50%, #2d6b9b 100%); 
+                border-radius: 24px 0 0 24px; 
+                padding: 3rem 4rem;
+                position: relative;
+                overflow: hidden;">
+        
+        <!-- Decorative Elements -->
+        <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.03); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -80px; left: -30px; width: 300px; height: 300px; background: rgba(255,255,255,0.02); border-radius: 50%;"></div>
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); border-radius: 50%;"></div>
+        
+        <!-- Animated Icon -->
+        <div style="position: relative; z-index: 1;">
+            <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                    <i class="bi bi-box-seam" style="font-size: 3rem; color: white;"></i>
+                </div>
+                <div style="background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); padding: 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); margin-top: 1rem;">
+                    <i class="bi bi-truck" style="font-size: 2.5rem; color: rgba(255,255,255,0.8);"></i>
+                </div>
+                <div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); padding: 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); margin-top: 2rem;">
+                    <i class="bi bi-globe2" style="font-size: 2rem; color: rgba(255,255,255,0.6);"></i>
+                </div>
+            </div>
+            
+            <h2 style="color: white; font-weight: 700; font-size: 2.5rem; letter-spacing: -0.02em; line-height: 1.2;">
+                Welcome to<br>
+                <span style="color: #6eb5ff;">NEXO</span> Courier
+            </h2>
+            <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem; max-width: 400px; margin-top: 0.5rem; line-height: 1.7;">
+                Your trusted partner for secure and efficient shipment tracking worldwide.
+            </p>
+            
+            <!-- Stats -->
+            <div class="d-flex gap-4 mt-4">
+                <div>
+                    <div style="color: white; font-weight: 700; font-size: 1.5rem;">10K+</div>
+                    <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Active Users</div>
+                </div>
+                <div>
+                    <div style="color: white; font-weight: 700; font-size: 1.5rem;">98%</div>
+                    <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">On-time Delivery</div>
+                </div>
+                <div>
+                    <div style="color: white; font-weight: 700; font-size: 1.5rem;">24/7</div>
+                    <div style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Side: Login Form -->
+    <div class="col-lg-6 d-flex align-items-center justify-content-center" 
+         style="background: #ffffff; padding: 2rem 2rem 2rem 3rem; border-radius: 0 24px 24px 0;">
+        
+        <div style="width: 100%; max-width: 440px; padding: 1.5rem 0;">
+            
+            <!-- Header -->
+            <div class="mb-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div style="width: 40px; height: 4px; background: #0A2540; border-radius: 4px;"></div>
+                    <span style="color: #0A2540; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">Secure Login</span>
+                </div>
+                <h2 style="font-weight: 700; color: #0A2540; font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 0.25rem;">
+                    Sign In
+                </h2>
+                <p style="color: #64748b; font-size: 0.95rem; margin: 0;">
+                    Access your NEXO account dashboard
+                </p>
+            </div>
+            
+            <!-- Login Form -->
+            <form method="post" novalidate>
+                {% csrf_token %}
+                
+                <!-- Email Input -->
+                <div class="mb-4">
+                    <label for="email" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                        <i class="bi bi-envelope me-1"></i> Email Address
+                    </label>
+                    <div class="input-group" style="border-radius: 14px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #f8fafc;">
+                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 16px;">
+                            <i class="bi bi-envelope" style="font-size: 1.1rem;"></i>
+                        </span>
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            class="form-control border-0 bg-transparent"
+                            placeholder="you@company.com"
+                            style="padding: 14px 10px; font-size: 0.95rem; outline: none; box-shadow: none;"
+                            required
+                            autofocus
+                        >
+                    </div>
+                    <div style="height: 4px;"></div>
+                    <small class="text-secondary" style="font-size: 0.7rem;">
+                        <i class="bi bi-info-circle me-1"></i> Enter your work or personal email
+                    </small>
+                </div>
+
+                <!-- Password Input -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="password" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-lock me-1"></i> Password
+                        </label>
+                        <a href="/forgot-password/" class="text-decoration-none" style="font-size: 0.75rem; color: #0A2540; font-weight: 600; transition: all 0.2s;">
+                            <i class="bi bi-question-circle me-1"></i> Forgot?
+                        </a>
+                    </div>
+                    <div class="input-group" style="border-radius: 14px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #f8fafc;">
+                        <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 16px;">
+                            <i class="bi bi-lock" style="font-size: 1.1rem;"></i>
+                        </span>
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-control border-0 bg-transparent"
+                            placeholder="Enter your password"
+                            style="padding: 14px 10px; font-size: 0.95rem; outline: none; box-shadow: none;"
+                            required
+                        >
+                        <button type="button" class="btn btn-link text-secondary border-0 bg-transparent" 
+                                style="padding-right: 16px; text-decoration: none;" 
+                                onclick="togglePasswordVisibility()">
+                            <i class="bi bi-eye" id="passwordToggleIcon" style="font-size: 1.1rem;"></i>
+                        </button>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                        <small class="text-secondary" style="font-size: 0.7rem;">
+                            <i class="bi bi-shield-check me-1"></i> Encrypted
+                        </small>
+                        <small class="text-secondary" style="font-size: 0.7rem;">Min 8 characters</small>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="mb-4 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="remember" 
+                               style="border-radius: 4px; border-color: #cbd5e1; width: 18px; height: 18px; cursor: pointer;">
+                        <label class="form-check-label ms-2 text-secondary" for="remember" style="font-size: 0.85rem; cursor: pointer;">
+                            Keep me signed in
+                        </label>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.7rem; color: #94a3b8;">
+                            <i class="bi bi-clock me-1"></i> Session expires in 24h
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn w-100" 
+                        style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); 
+                               color: white; 
+                               border-radius: 14px; 
+                               padding: 16px 20px; 
+                               font-weight: 600; 
+                               font-size: 1rem; 
+                               border: none; 
+                               transition: all 0.3s ease; 
+                               letter-spacing: 0.01em;
+                               position: relative;
+                               overflow: hidden;">
+                    <span style="position: relative; z-index: 1;">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
+                    </span>
+                    <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.5s ease;"></div>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="position-relative my-4">
+                <hr style="border-color: #f0f2f5;">
+                <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-secondary" 
+                      style="font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;">
+                    OR CONTINUE WITH
+                </span>
+            </div>
+
+            <!-- Social Login -->
+            <div class="d-flex gap-3">
+                <button class="btn w-50" 
+                        style="background: #ffffff; 
+                               color: #1e293b; 
+                               border: 2px solid #e8edf5; 
+                               border-radius: 14px; 
+                               padding: 12px; 
+                               font-weight: 500; 
+                               font-size: 0.85rem; 
+                               transition: all 0.2s ease;
+                               display: flex;
+                               align-items: center;
+                               justify-content: center;
+                               gap: 8px;">
+                    <i class="bi bi-google" style="font-size: 1.2rem;"></i> Google
+                </button>
+                <button class="btn w-50" 
+                        style="background: #ffffff; 
+                               color: #1e293b; 
+                               border: 2px solid #e8edf5; 
+                               border-radius: 14px; 
+                               padding: 12px; 
+                               font-weight: 500; 
+                               font-size: 0.85rem; 
+                               transition: all 0.2s ease;
+                               display: flex;
+                               align-items: center;
+                               justify-content: center;
+                               gap: 8px;">
+                    <i class="bi bi-linkedin" style="font-size: 1.2rem;"></i> LinkedIn
+                </button>
+            </div>
+
+            <!-- Register Link -->
+            <p class="text-center mt-4" style="font-size: 0.9rem; color: #475569;">
+                New to NEXO? 
+                <a href="/register/" class="text-decoration-none fw-semibold" 
+                   style="color: #0A2540; transition: all 0.2s; position: relative;">
+                    Create account
+                    <span style="position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: #0A2540; transform: scaleX(0); transition: transform 0.3s ease;"></span>
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="container mt-4">
+    <div class="row g-3 justify-content-center">
+        <div class="col-md-3 col-6 text-center">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #64748b; font-size: 0.8rem;">
+                <i class="bi bi-shield-check" style="color: #0A2540; font-size: 1.2rem;"></i>
+                <span>256-bit SSL</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 text-center">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #64748b; font-size: 0.8rem;">
+                <i class="bi bi-clock-history" style="color: #0A2540; font-size: 1.2rem;"></i>
+                <span>24/7 Support</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 text-center">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #64748b; font-size: 0.8rem;">
+                <i class="bi bi-lock" style="color: #0A2540; font-size: 1.2rem;"></i>
+                <span>Data Privacy</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 text-center">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #64748b; font-size: 0.8rem;">
+                <i class="bi bi-check-circle" style="color: #0A2540; font-size: 1.2rem;"></i>
+                <span>Trusted Partner</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== ANIMATIONS ===== */
+    .input-group {
+        transition: all 0.3s ease !important;
+    }
+    
+    .input-group:focus-within {
+        border-color: #0A2540 !important;
+        box-shadow: 0 0 0 4px rgba(10, 37, 64, 0.06);
+        transform: scale(1.01);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
+    }
+    
+    .btn:hover > div {
+        left: 100% !important;
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    .social-btn:hover {
+        background: #f8fafc !important;
+        border-color: #0A2540 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    
+    .form-check-input:checked {
+        background-color: #0A2540;
+        border-color: #0A2540;
+    }
+    
+    .form-check-input:focus {
+        border-color: #0A2540;
+        box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.1);
+    }
+    
+    .btn-link:hover {
+        background: transparent !important;
+        color: #0A2540 !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    
+    a:hover span {
+        transform: scaleX(1) !important;
+    }
+    
+    /* Left side background animation */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .d-lg-flex .bi-box-seam {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .d-lg-flex .bi-truck {
+        animation: float 3s ease-in-out infinite 0.5s;
+    }
+    
+    .d-lg-flex .bi-globe2 {
+        animation: float 3s ease-in-out infinite 1s;
+    }
+    
+    /* Responsive */
+    @media (max-width: 991.98px) {
+        .row.g-0 {
+            min-height: auto !important;
+            padding: 1rem 0;
+        }
+        .col-lg-6:last-child {
+            border-radius: 24px !important;
+            padding: 2rem 1.5rem !important;
+        }
+        .col-lg-6:first-child {
+            display: none !important;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-lg-6:last-child {
+            padding: 1.5rem 1rem !important;
+        }
+        h2 {
+            font-size: 1.5rem !important;
+        }
+        .social-btn {
+            font-size: 0.75rem !important;
+        }
+        .social-btn i {
+            font-size: 1rem !important;
+        }
+    }
+    
+    /* Hover effect for stats on left panel */
+    .d-lg-flex .gap-4 > div {
+        transition: all 0.3s ease;
+        padding: 0.5rem;
+        border-radius: 8px;
+        cursor: default;
+    }
+    
+    .d-lg-flex .gap-4 > div:hover {
+        background: rgba(255,255,255,0.05);
+        transform: translateY(-2px);
+    }
+</style>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('passwordToggleIcon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.className = 'bi bi-eye-slash';
+            toggleIcon.style.color = '#0A2540';
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.className = 'bi bi-eye';
+            toggleIcon.style.color = '';
+        }
+    }
+    
+    // Add hover effect for register link underline
+    document.querySelector('a[href="/register/"]')?.addEventListener('mouseenter', function() {
+        this.querySelector('span').style.transform = 'scaleX(1)';
+    });
+    
+    document.querySelector('a[href="/register/"]')?.addEventListener('mouseleave', function() {
+        this.querySelector('span').style.transform = 'scaleX(0)';
+    });
+</script>
+
+{% endblock %}

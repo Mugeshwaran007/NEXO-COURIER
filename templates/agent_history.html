@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-clock-history" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    Agent Delivery History
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    View all your past delivery assignments
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-box-seam me-1"></i> Total: {{ assignments|length }}
+        </span>
+    </div>
+</div>
+
+<!-- ===== STATS CARDS ===== -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">Total</small>
+                        <h3 class="fw-bold text-navy mb-0">{{ assignments|length }}</h3>
+                    </div>
+                    <div style="width: 40px; height: 40px; background: #eef2ff; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-list-check" style="color: #0A2540; font-size: 1.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">Delivered</small>
+                        <h3 class="fw-bold mb-0" style="color: #22c55e;">
+                            {% with delivered_count=0 %}
+                                {% for a in assignments %}
+                                    {% if a.is_delivered %}
+                                        {% with delivered_count=forloop.counter %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ delivered_count }}
+                            {% endwith %}
+                        </h3>
+                    </div>
+                    <div style="width: 40px; height: 40px; background: #f0fdf4; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-check2-circle" style="color: #22c55e; font-size: 1.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">Success Rate</small>
+                        <h3 class="fw-bold text-navy mb-0">
+                            {% with total=assignments|length delivered_count=0 %}
+                                {% for a in assignments %}
+                                    {% if a.is_delivered %}
+                                        {% with delivered_count=forloop.counter %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% if total > 0 %}
+                                    {{ delivered_count|floatformat:0 }}%
+                                {% else %}
+                                    0%
+                                {% endif %}
+                            {% endwith %}
+                        </h3>
+                    </div>
+                    <div style="width: 40px; height: 40px; background: #e0f2fe; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-graph-up-arrow" style="color: #0d6efd; font-size: 1.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HISTORY TABLE ===== -->
+<div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden;">
+    <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+        <div class="d-flex align-items-center justify-content-between flex-wrap">
+            <div class="d-flex align-items-center gap-2">
+                <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                <div>
+                    <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Delivery History</h5>
+                    <small class="text-secondary" style="font-size: 0.8rem;">Complete record of all your deliveries</small>
+                </div>
+            </div>
+            <div class="mt-2 mt-sm-0">
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2" style="font-weight: 400; font-size: 0.75rem;">
+                    <i class="bi bi-funnel me-1"></i> Filter
+                </span>
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2" style="font-weight: 400; font-size: 0.75rem;">
+                    <i class="bi bi-download me-1"></i> Export
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body p-0">
+        {% if assignments %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" style="margin-bottom: 0;">
+                    <thead style="background: #f8fafc; border-bottom: 2px solid #f0f2f5;">
+                        <tr>
+                            <th style="padding: 14px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; width: 50%;">AWB Number</th>
+                            <th style="padding: 14px 20px; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; width: 50%;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in assignments %}
+                            <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.15s;">
+                                <!-- AWB Number -->
+                                <td style="padding: 12px 20px;">
+                                    <div style="font-weight: 600; color: #0A2540; font-size: 0.85rem; font-family: monospace; letter-spacing: 0.5px;">{{ a.parcel.awb_number }}</div>
+                                    <small class="text-secondary" style="font-size: 0.65rem;">
+                                        <i class="bi bi-person me-1"></i> {{ a.parcel.receiver_name|default:"N/A" }}
+                                    </small>
+                                </td>
+                                
+                                <!-- Status -->
+                                <td style="padding: 12px 20px;">
+                                    {% if a.is_delivered %}
+                                        <span class="badge" style="background: #f0fdf4; color: #166534; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-check-circle-fill me-1" style="font-size: 0.6rem;"></i> Delivered
+                                        </span>
+                                    {% else %}
+                                        <span class="badge" style="background: #fefce8; color: #92400e; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-clock me-1" style="font-size: 0.6rem;"></i> Pending
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Table Footer -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border-top" style="border-color: #f0f2f5; background: #fafbfc;">
+                <small class="text-secondary" style="font-size: 0.8rem;">
+                    <i class="bi bi-info-circle me-1"></i> Showing {{ assignments|length }} record(s)
+                </small>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-sm" style="background: #0A2540; color: white; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem; border: none;">1</button>
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">2</button>
+                    <button class="btn btn-sm" style="background: white; color: #475569; border: 1px solid #e8edf5; border-radius: 8px; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <div style="width: 80px; height: 80px; background: #f0f4f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+                    <i class="bi bi-inbox" style="color: #94a3b8; font-size: 2.5rem;"></i>
+                </div>
+                <h6 class="fw-semibold text-navy mb-1">No Delivery History</h6>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    You haven't completed any deliveries yet.
+                </p>
+                <a href="/agent/dashboard/" class="btn mt-3" 
+                   style="background: #0A2540; color: white; border-radius: 12px; padding: 10px 24px; font-weight: 600; font-size: 0.85rem; border: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    /* ===== TABLE HOVER EFFECTS ===== */
+    .table tbody tr {
+        transition: background 0.2s ease;
+        cursor: pointer;
+    }
+    
+    .table tbody tr:hover {
+        background: #f8fafc !important;
+    }
+    
+    .table tbody tr:last-child {
+        border-bottom: none;
+    }
+    
+    /* ===== STAT CARDS HOVER ===== */
+    .col-md-4 .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* ===== BUTTON HOVER ===== */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(10, 37, 64, 0.2) !important;
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+        }
+        .d-flex.flex-wrap.align-items-center.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+        }
+        .stats-cards .col-md-4 {
+            margin-bottom: 0.5rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .table td, .table th {
+            padding: 8px 12px !important;
+            font-size: 0.7rem !important;
+        }
+        .stats-cards .col-6 {
+            padding: 0 4px;
+        }
+        .stats-cards .card-body {
+            padding: 0.75rem !important;
+        }
+        .stats-cards h3 {
+            font-size: 1.2rem !important;
+        }
+    }
+</style>
+
+{% endblock %}

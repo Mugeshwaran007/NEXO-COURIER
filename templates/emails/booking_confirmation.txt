@@ -1,0 +1,25 @@
+Dear {{ customer_name }},
+
+Thank you for choosing NEXO Express.
+
+Your shipment has been successfully booked.
+
+Shipment Details
+------------------------------
+AWB Number: {{ awb }}
+Receiver: {{ receiver }}
+Service Type: {{ service }}
+Weight: {{ weight }} kg
+Pickup Date: {{ pickup_date }}
+Pickup Time: {{ pickup_time }}
+
+Pickup Verification OTP
+------------------------------
+{{ pickup_otp }}
+
+Please share this OTP only with the authorized NEXO pickup executive during parcel collection.
+
+Thank you for choosing NEXO Express.
+
+Regards,
+NEXO Express Customer Support

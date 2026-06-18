@@ -1,0 +1,16 @@
+Dear {{ receiver_name }},
+
+Your shipment is now out for delivery.
+
+Shipment Details
+------------------------------
+AWB Number: {{ awb }}
+
+Delivery Verification OTP
+------------------------------
+{{ delivery_otp }}
+
+Please provide this OTP only to the NEXO delivery executive after receiving the parcel.
+
+Regards,
+NEXO Express

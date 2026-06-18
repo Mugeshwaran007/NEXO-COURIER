@@ -1,0 +1,81 @@
+from django.urls import path
+
+from .views import (
+    contact_page,
+    customer_dashboard,
+    forgot_password,
+    login_page,
+    logout_page,
+    register_page,
+    verify_pickup_otp,
+    customer_profile,
+    create_staff_agent,
+    admin_complaints,
+    request_password_change_otp,
+    confirm_password_change,
+)
+
+urlpatterns = [
+
+    path(
+        'customer/dashboard/',
+        customer_dashboard,
+        name='customer_dashboard'
+    ),
+    path(
+        'profile/',
+        customer_profile,
+        name='profile'
+    ),
+    path(
+        'profile/password/request-otp/',
+        request_password_change_otp,
+        name='request_password_change_otp'
+    ),
+    path(
+        'profile/password/confirm/',
+        confirm_password_change,
+        name='confirm_password_change'
+    ),
+    path(
+        'login/',
+        login_page,
+        name='login'
+    ),
+    path(
+        'register/',
+        register_page,
+        name='register'
+    ),
+    path(
+        'forgot-password/',
+        forgot_password,
+        name='forgot_password'
+    ),
+    path(
+        'contact/',
+        contact_page,
+        name='contact'
+    ),
+    path(
+        'logout/',
+        logout_page,
+        name='logout'
+    ),
+    path(
+        'pickup-verify/<str:awb>/',
+        verify_pickup_otp,
+        name='verify_pickup_otp'
+    ),
+    path(
+        'manage/create-account/',
+        create_staff_agent,
+        name='create_staff_agent'
+    ),
+    path(
+        'manage/complaints/',
+        admin_complaints,
+        name='admin_complaints'
+    ),
+
+]

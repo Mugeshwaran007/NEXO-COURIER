@@ -1,0 +1,16 @@
+Dear {{ receiver_name }},
+
+Your shipment has been successfully delivered.
+
+Shipment Details
+------------------------------
+AWB Number: {{ awb }}
+
+Status
+------------------------------
+DELIVERED
+
+Thank you for choosing NEXO Express.
+
+Regards,
+NEXO Express

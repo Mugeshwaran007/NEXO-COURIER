@@ -1,0 +1,515 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-person-plus" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    Create Staff / Agent Account
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    Add new staff members or delivery agents
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-people me-1"></i> Staff: {{ staff_list|length }} | Agents: {{ agent_list|length }}
+        </span>
+    </div>
+</div>
+
+<!-- ===== MESSAGES ===== -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-dismissible fade show shadow-sm" 
+             style="border-radius: 14px; border: none; padding: 1rem 1.5rem;">
+            <div class="d-flex align-items-center gap-2">
+                {% if message.tags == 'success' %}
+                    <i class="bi bi-check-circle-fill" style="color: #22c55e; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #166534;">{{ message }}</span>
+                {% elif message.tags == 'error' %}
+                    <i class="bi bi-exclamation-circle-fill" style="color: #ef4444; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #991b1b;">{{ message }}</span>
+                {% else %}
+                    <i class="bi bi-info-circle-fill" style="color: #f59e0b; font-size: 1.2rem;"></i>
+                    <span style="font-weight: 500; color: #92400e;">{{ message }}</span>
+                {% endif %}
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row g-4">
+    
+    <!-- ===== LEFT COLUMN: FORM ===== -->
+    <div class="col-lg-5 col-md-12">
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">New Account Details</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Fill in the details to create a new account</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Role -->
+                    <div class="mb-3">
+                        <label for="{{ form.role.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-briefcase me-1"></i> Role <span style="color: #ef4444;">*</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-briefcase" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.role }}
+                        </div>
+                        {% if form.role.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.role.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <!-- First Name -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.first_name.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                <i class="bi bi-person me-1"></i> First Name <span style="color: #ef4444;">*</span>
+                            </label>
+                            <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                    <i class="bi bi-person" style="font-size: 1rem;"></i>
+                                </span>
+                                {{ form.first_name }}
+                            </div>
+                            {% if form.first_name.errors %}
+                                <small class="text-danger" style="font-size: 0.75rem;">{{ form.first_name.errors }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Last Name -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.last_name.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                                <i class="bi bi-person me-1"></i> Last Name <span style="color: #ef4444;">*</span>
+                            </label>
+                            <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                                <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                    <i class="bi bi-person" style="font-size: 1rem;"></i>
+                                </span>
+                                {{ form.last_name }}
+                            </div>
+                            {% if form.last_name.errors %}
+                                <small class="text-danger" style="font-size: 0.75rem;">{{ form.last_name.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-envelope me-1"></i> Email <span style="color: #ef4444;">*</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-envelope" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.email }}
+                        </div>
+                        {% if form.email.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.email.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-telephone me-1"></i> Phone <span style="color: #ef4444;">*</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-telephone" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.phone }}
+                        </div>
+                        {% if form.phone.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.phone.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Employee ID (Staff only) -->
+                    <div class="mb-3" id="employee-id-field">
+                        <label for="{{ form.employee_id.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-card-text me-1"></i> Employee ID <span class="text-secondary" style="font-weight: 400; font-size: 0.75rem;">(Staff only)</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-card-text" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.employee_id }}
+                        </div>
+                        <small class="text-secondary" style="font-size: 0.7rem;">
+                            <i class="bi bi-info-circle me-1"></i> Required for staff members
+                        </small>
+                        {% if form.employee_id.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.employee_id.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Vehicle Type (Agent only) -->
+                    <div class="mb-3" id="vehicle-type-field">
+                        <label for="{{ form.vehicle_type.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-truck me-1"></i> Vehicle Type <span class="text-secondary" style="font-weight: 400; font-size: 0.75rem;">(Agent only)</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-truck" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.vehicle_type }}
+                        </div>
+                        <small class="text-secondary" style="font-size: 0.7rem;">
+                            <i class="bi bi-info-circle me-1"></i> Required for delivery agents
+                        </small>
+                        {% if form.vehicle_type.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.vehicle_type.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label for="{{ form.password1.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-lock me-1"></i> Password <span style="color: #ef4444;">*</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-lock" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.password1 }}
+                        </div>
+                        <small class="text-secondary" style="font-size: 0.7rem;">
+                            <i class="bi bi-info-circle me-1"></i> Minimum 8 characters
+                        </small>
+                        {% if form.password1.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.password1.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <label for="{{ form.password2.id_for_label }}" class="form-label fw-semibold" style="color: #0A2540; font-size: 0.85rem;">
+                            <i class="bi bi-shield-check me-1"></i> Confirm Password <span style="color: #ef4444;">*</span>
+                        </label>
+                        <div class="input-group" style="border-radius: 12px; overflow: hidden; border: 2px solid #e8edf5; transition: all 0.3s ease; background: #fafbfc;">
+                            <span class="input-group-text bg-transparent border-0 text-secondary" style="padding-left: 14px;">
+                                <i class="bi bi-shield-check" style="font-size: 1rem;"></i>
+                            </span>
+                            {{ form.password2 }}
+                        </div>
+                        {% if form.password2.errors %}
+                            <small class="text-danger" style="font-size: 0.75rem;">{{ form.password2.errors }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" style="border-radius: 12px; border: none;">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn w-100" 
+                            style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); 
+                                   color: white; 
+                                   border-radius: 14px; 
+                                   padding: 14px 20px; 
+                                   font-weight: 600; 
+                                   font-size: 1rem; 
+                                   border: none; 
+                                   transition: all 0.3s ease; 
+                                   letter-spacing: 0.01em;
+                                   position: relative;
+                                   overflow: hidden;
+                                   display: inline-flex;
+                                   align-items: center;
+                                   justify-content: center;
+                                   gap: 10px;">
+                        <span style="position: relative; z-index: 1;">
+                            <i class="bi bi-person-plus"></i> Create Account
+                        </span>
+                        <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.5s ease;"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== RIGHT COLUMN: LISTS ===== -->
+    <div class="col-lg-7 col-md-12">
+        
+        <!-- Staff Members -->
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Staff Members</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Total: {{ staff_list|length }}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" style="margin-bottom: 0;">
+                        <thead style="background: #f8fafc; border-bottom: 2px solid #f0f2f5;">
+                            <tr>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Name</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Email</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Employee ID</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: center;">Workload</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for staff in staff_list %}
+                                <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.15s;">
+                                    <td style="padding: 10px 20px;">
+                                        <div style="font-weight: 500; color: #0A2540; font-size: 0.85rem;">{{ staff.user.first_name }} {{ staff.user.last_name }}</div>
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <span style="font-size: 0.8rem; color: #1e293b;">{{ staff.user.email }}</span>
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <span class="badge" style="background: #eef2ff; color: #0A2540; padding: 4px 12px; border-radius: 30px; font-weight: 500; font-size: 0.7rem; font-family: monospace;">
+                                            {{ staff.employee_id }}
+                                        </span>
+                                    </td>
+                                    <td style="padding: 10px 20px; text-align: center;">
+                                        <span class="badge" style="background: {% if staff.current_workload > 5 %}#fef2f2; color: #991b1b{% elif staff.current_workload > 3 %}#fefce8; color: #92400e{% else %}#f0fdf4; color: #166534{% endif %}; padding: 4px 12px; border-radius: 30px; font-weight: 500; font-size: 0.7rem;">
+                                            {{ staff.current_workload }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4" style="color: #94a3b8; font-size: 0.9rem;">
+                                        <i class="bi bi-inbox me-2"></i> No staff accounts yet.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Delivery Agents -->
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #22c55e; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Delivery Agents</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Total: {{ agent_list|length }}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" style="margin-bottom: 0;">
+                        <thead style="background: #f8fafc; border-bottom: 2px solid #f0f2f5;">
+                            <tr>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Name</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Email</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Vehicle</th>
+                                <th style="padding: 12px 20px; font-weight: 600; color: #475569; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: center;">Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for agent in agent_list %}
+                                <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.15s;">
+                                    <td style="padding: 10px 20px;">
+                                        <div style="font-weight: 500; color: #0A2540; font-size: 0.85rem;">{{ agent.user.first_name }} {{ agent.user.last_name }}</div>
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <span style="font-size: 0.8rem; color: #1e293b;">{{ agent.user.email }}</span>
+                                    </td>
+                                    <td style="padding: 10px 20px;">
+                                        <span class="badge" style="background: #e0f2fe; color: #075985; padding: 4px 12px; border-radius: 30px; font-weight: 500; font-size: 0.7rem;">
+                                            <i class="bi bi-truck me-1"></i> {{ agent.get_vehicle_type_display }}
+                                        </span>
+                                    </td>
+                                    <td style="padding: 10px 20px; text-align: center;">
+                                        <div style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                            <span style="font-weight: 700; color: #0A2540; font-size: 0.9rem;">{{ agent.rating }}</span>
+                                            <i class="bi bi-star-fill" style="color: #f59e0b; font-size: 0.7rem;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4" style="color: #94a3b8; font-size: 0.9rem;">
+                                        <i class="bi bi-inbox me-2"></i> No agent accounts yet.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<style>
+    /* ===== FORM STYLES ===== */
+    .input-group {
+        transition: all 0.3s ease !important;
+    }
+    
+    .input-group:focus-within {
+        border-color: #0A2540 !important;
+        box-shadow: 0 0 0 4px rgba(10, 37, 64, 0.06);
+        transform: scale(1.01);
+    }
+    
+    .input-group input,
+    .input-group select {
+        padding: 12px 10px;
+        font-size: 0.95rem;
+        outline: none;
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        width: 100%;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .input-group input:focus,
+    .input-group select:focus {
+        outline: none;
+        box-shadow: none;
+    }
+    
+    .input-group select {
+        appearance: auto;
+        -webkit-appearance: auto;
+        cursor: pointer;
+    }
+    
+    /* ===== BUTTON HOVER EFFECTS ===== */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15) !important;
+    }
+    
+    .btn:hover > div {
+        left: 100% !important;
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    /* ===== TABLE HOVER ===== */
+    .table tbody tr {
+        transition: background 0.2s ease;
+    }
+    
+    .table tbody tr:hover {
+        background: #f8fafc !important;
+    }
+    
+    .table tbody tr:last-child {
+        border-bottom: none;
+    }
+    
+    /* ===== CARD HOVER ===== */
+    .card {
+        transition: box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.85rem;
+        }
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        .d-flex.flex-wrap.align-items-center.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+        }
+        .col-lg-5 .card {
+            margin-bottom: 1.5rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-6.mb-3 {
+            margin-bottom: 1rem !important;
+        }
+        .input-group input,
+        .input-group select {
+            font-size: 0.9rem !important;
+            padding: 10px 12px !important;
+        }
+        .table td, .table th {
+            padding: 8px 12px !important;
+            font-size: 0.7rem !important;
+        }
+    }
+</style>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const roleField = document.querySelector('select[name="role"]');
+        const employeeIdField = document.getElementById('employee-id-field');
+        const vehicleTypeField = document.getElementById('vehicle-type-field');
+        
+        function toggleFields() {
+            const selectedRole = roleField ? roleField.value : '';
+            
+            if (selectedRole === 'STAFF') {
+                if (employeeIdField) employeeIdField.style.display = 'block';
+                if (vehicleTypeField) vehicleTypeField.style.display = 'none';
+            } else if (selectedRole === 'AGENT') {
+                if (employeeIdField) employeeIdField.style.display = 'none';
+                if (vehicleTypeField) vehicleTypeField.style.display = 'block';
+            } else {
+                if (employeeIdField) employeeIdField.style.display = 'none';
+                if (vehicleTypeField) vehicleTypeField.style.display = 'none';
+            }
+        }
+        
+        if (roleField) {
+            roleField.addEventListener('change', toggleFields);
+            toggleFields();
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== DASHBOARD HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-speedometer2" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    Customer Dashboard
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    Welcome back, {{ user.first_name|default:user.username }}! Track and manage your shipments.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-calendar3 me-1"></i> {% now "F j, Y" %}
+        </span>
+    </div>
+</div>
+
+<!-- ===== ACTION BUTTONS ===== -->
+<div class="d-flex flex-wrap gap-3 mb-4">
+    <a href="/book-parcel/" class="btn" 
+       style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); 
+              color: white; 
+              border-radius: 12px; 
+              padding: 12px 28px; 
+              font-weight: 600; 
+              font-size: 0.95rem; 
+              border: none; 
+              transition: all 0.3s ease;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;">
+        <i class="bi bi-plus-circle"></i> Book Parcel
+    </a>
+    <a href="/shipments/" class="btn" 
+       style="background: #f8fafc; 
+              color: #0A2540; 
+              border: 2px solid #e8edf5; 
+              border-radius: 12px; 
+              padding: 12px 28px; 
+              font-weight: 600; 
+              font-size: 0.95rem; 
+              transition: all 0.3s ease;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;">
+        <i class="bi bi-box-seam"></i> My Shipments
+    </a>
+    <a href="/track/" class="btn" 
+       style="background: #f8fafc; 
+              color: #0A2540; 
+              border: 2px solid #e8edf5; 
+              border-radius: 12px; 
+              padding: 12px 28px; 
+              font-weight: 600; 
+              font-size: 0.95rem; 
+              transition: all 0.3s ease;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;">
+        <i class="bi bi-search"></i> Track Shipment
+    </a>
+</div>
+
+<!-- ===== STATISTICS CARDS ===== -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Total Shipments</span>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ total_shipments }}</h2>
+                        <small class="text-secondary" style="font-size: 0.75rem;">
+                            <i class="bi bi-arrow-up text-success me-1"></i> 12% from last month
+                        </small>
+                    </div>
+                    <div style="width: 56px; height: 56px; background: #eef2ff; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-box-seam" style="color: #0A2540; font-size: 1.8rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Delivered</span>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ delivered }}</h2>
+                        <small class="text-secondary" style="font-size: 0.75rem;">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i> Completed
+                        </small>
+                    </div>
+                    <div style="width: 56px; height: 56px; background: #f0fdf4; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-check2-circle" style="color: #22c55e; font-size: 1.8rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; transition: all 0.3s ease;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Pending</span>
+                        <h2 class="fw-bold text-navy mb-0" style="font-size: 2.2rem;">{{ pending }}</h2>
+                        <small class="text-secondary" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock text-warning me-1"></i> In progress
+                        </small>
+                    </div>
+                    <div style="width: 56px; height: 56px; background: #fefce8; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-clock" style="color: #f59e0b; font-size: 1.8rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SHIPMENT HISTORY TABLE ===== -->
+<div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden;">
+    <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+        <div class="d-flex align-items-center justify-content-between flex-wrap">
+            <div class="d-flex align-items-center gap-2">
+                <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                <div>
+                    <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">Shipment History</h5>
+                    <small class="text-secondary" style="font-size: 0.8rem;">Recent shipments and their status</small>
+                </div>
+            </div>
+            <div class="mt-2 mt-sm-0">
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2" style="font-weight: 400; font-size: 0.75rem;">
+                    <i class="bi bi-funnel me-1"></i> Filter
+                </span>
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2" style="font-weight: 400; font-size: 0.75rem;">
+                    <i class="bi bi-download me-1"></i> Export
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body p-4">
+        {% if parcels %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" style="margin-bottom: 0;">
+                    <thead style="background: #f8fafc; border-radius: 12px;">
+                        <tr>
+                            <th style="padding: 12px 16px; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Image</th>
+                            <th style="padding: 12px 16px; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">AWB Number</th>
+                            <th style="padding: 12px 16px; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Receiver</th>
+                            <th style="padding: 12px 16px; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;">Status</th>
+                            <th style="padding: 12px 16px; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;" class="text-end">Charge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for parcel in parcels %}
+                            <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.15s;">
+                                <td style="padding: 12px 16px;">
+                                    {% if parcel.parcel_image %}
+                                        <img src="{{ parcel.parcel_image.url }}" 
+                                             alt="Parcel Image" 
+                                             style="width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 2px solid #f0f2f5;">
+                                    {% else %}
+                                        <div style="width: 56px; height: 56px; background: #f0f4f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid #f0f2f5;">
+                                            <i class="bi bi-box" style="color: #94a3b8; font-size: 1.2rem;"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td style="padding: 12px 16px;">
+                                    <span style="font-weight: 600; color: #0A2540; font-size: 0.9rem;">{{ parcel.awb_number }}</span>
+                                    <br>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-calendar3 me-1"></i> {{ parcel.created_at|date:"M d, Y" }}
+                                    </small>
+                                </td>
+                                <td style="padding: 12px 16px;">
+                                    <span style="font-weight: 500; color: #1e293b; font-size: 0.9rem;">{{ parcel.receiver_name }}</span>
+                                    <br>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-geo-alt me-1"></i> {{ parcel.destination|default:"N/A" }}
+                                    </small>
+                                </td>
+                                <td style="padding: 12px 16px;">
+                                    {% if parcel.status == 'DELIVERED' %}
+                                        <span class="badge" style="background: #f0fdf4; color: #166534; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-check-circle-fill me-1" style="font-size: 0.7rem;"></i> Delivered
+                                        </span>
+                                    {% elif parcel.status == 'IN_TRANSIT' %}
+                                        <span class="badge" style="background: #eef2ff; color: #0A2540; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-truck me-1" style="font-size: 0.7rem;"></i> In Transit
+                                        </span>
+                                    {% elif parcel.status == 'PENDING' %}
+                                        <span class="badge" style="background: #fefce8; color: #92400e; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-clock me-1" style="font-size: 0.7rem;"></i> Pending
+                                        </span>
+                                    {% elif parcel.status == 'CANCELLED' %}
+                                        <span class="badge" style="background: #fef2f2; color: #991b1b; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            <i class="bi bi-x-circle me-1" style="font-size: 0.7rem;"></i> Cancelled
+                                        </span>
+                                    {% else %}
+                                        <span class="badge" style="background: #f1f5f9; color: #475569; padding: 6px 14px; border-radius: 30px; font-weight: 500; font-size: 0.75rem;">
+                                            {{ parcel.get_status_display|default:parcel.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td style="padding: 12px 16px; text-align: right;">
+                                    <span style="font-weight: 700; color: #0A2540; font-size: 1rem;">₹{{ parcel.charge }}</span>
+                                    <br>
+                                    <small class="text-secondary" style="font-size: 0.7rem;">
+                                        <i class="bi bi-receipt me-1"></i> Invoice
+                                    </small>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <div style="width: 80px; height: 80px; background: #f0f4f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+                    <i class="bi bi-box" style="color: #94a3b8; font-size: 2.5rem;"></i>
+                </div>
+                <h6 class="fw-semibold text-navy mb-1">No Shipments Found</h6>
+                <p class="text-secondary mb-3" style="font-size: 0.9rem;">
+                    You haven't booked any shipments yet. Start shipping with NEXO today!
+                </p>
+                <a href="/book-parcel/" class="btn" 
+                   style="background: #0A2540; color: white; border-radius: 12px; padding: 10px 24px; font-weight: 600; font-size: 0.9rem; border: none; transition: all 0.3s ease;">
+                    <i class="bi bi-plus-circle me-1"></i> Book Your First Parcel
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if parcels %}
+        <div class="card-footer bg-white border-0 pt-0 pb-3 px-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-secondary" style="font-size: 0.8rem;">
+                    <i class="bi bi-info-circle me-1"></i> Showing {{ parcels|length }} shipment(s)
+                </small>
+                <a href="/shipments/" class="text-decoration-none fw-semibold" style="color: #0A2540; font-size: 0.9rem;">
+                    View All <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- ===== QUICK TIPS ===== -->
+<div class="row g-3 mt-3">
+    <div class="col-md-6">
+        <div class="card border-0 bg-soft-navy" style="border-radius: 14px; border: 1px solid #e8edf5;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-lightbulb" style="color: #0A2540; font-size: 1.2rem;"></i>
+                    <span style="font-size: 0.85rem; color: #1e293b;">
+                        <strong>Quick Tip:</strong> Use your AWB number to track shipments in real-time.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 bg-soft-navy" style="border-radius: 14px; border: 1px solid #e8edf5;">
+            <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-headset" style="color: #0A2540; font-size: 1.2rem;"></i>
+                    <span style="font-size: 0.85rem; color: #1e293b;">
+                        <strong>Need Help?</strong> Contact our support team for assistance.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== ANIMATIONS & HOVER EFFECTS ===== */
+    .card {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
+    }
+    
+    .btn-secondary:hover {
+        background: #f1f5f9 !important;
+        border-color: #0A2540 !important;
+    }
+    
+    .table tbody tr:hover {
+        background: #f8fafc;
+    }
+    
+    /* Stat cards hover */
+    .col-md-4 .card:hover {
+        transform: translateY(-4px);
+    }
+    
+    /* Badge animations */
+    .badge {
+        transition: all 0.2s ease;
+    }
+    
+    .badge:hover {
+        transform: scale(1.02);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .d-flex.flex-wrap.align-items-center.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+        }
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .stat-cards .col-md-4 {
+            margin-bottom: 1rem;
+        }
+        .action-buttons .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // Add hover effect for table rows
+    document.addEventListener('DOMContentLoaded', function() {
+        const rows = document.querySelectorAll('.table tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8fafc';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    });
+</script>
+
+{% endblock %}

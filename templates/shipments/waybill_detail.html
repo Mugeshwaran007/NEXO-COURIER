@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 48px; height: 48px; background: #0A2540; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-file-text" style="color: white; font-size: 1.6rem;"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold text-navy mb-0" style="font-size: 1.8rem; letter-spacing: -0.02em;">
+                    Waybill
+                </h2>
+                <p class="text-secondary mb-0" style="font-size: 0.9rem;">
+                    View and download your NEXO waybill
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-2 mt-sm-0">
+        <span class="badge bg-light text-dark border px-4 py-2 rounded-pill" style="font-weight: 500;">
+            <i class="bi bi-box-seam me-1"></i> AWB: {{ parcel.awb_number }}
+        </span>
+    </div>
+</div>
+
+<!-- ===== WAYBILL CARD ===== -->
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+            
+            <!-- Card Header -->
+            <div class="card-header bg-white border-0 pt-4 px-4" style="padding-bottom: 0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 4px; height: 28px; background: #0A2540; border-radius: 4px;"></div>
+                    <div>
+                        <h5 class="fw-bold text-navy mb-0" style="font-size: 1.1rem;">NEXO Express Waybill</h5>
+                        <small class="text-secondary" style="font-size: 0.8rem;">Official shipping document</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                
+                <!-- Waybill Details -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                            <small class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">AWB Number</small>
+                            <p class="fw-bold text-navy mb-0" style="font-size: 1.1rem; font-family: monospace; letter-spacing: 1px;">{{ parcel.awb_number }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                            <small class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">Receiver</small>
+                            <p class="fw-semibold text-navy mb-0" style="font-size: 0.95rem;">{{ parcel.receiver_name }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr style="border-color: #f0f2f5;">
+                
+                <!-- QR Code -->
+                {% if waybill.qr_code %}
+                    <div class="text-center mb-4">
+                        <h6 class="fw-semibold text-navy mb-3" style="font-size: 0.9rem;">
+                            <i class="bi bi-qr-code me-1"></i> QR Code
+                        </h6>
+                        <div class="d-inline-block p-3" style="background: #ffffff; border-radius: 16px; border: 2px solid #f0f2f5;">
+                            <img src="{{ waybill.qr_code.url }}" width="180" class="img-fluid" style="border-radius: 8px;">
+                        </div>
+                        <p class="text-secondary mt-2" style="font-size: 0.75rem;">
+                            <i class="bi bi-info-circle me-1"></i> Scan to view shipment details
+                        </p>
+                    </div>
+                {% endif %}
+                
+                <!-- Barcode -->
+                {% if waybill.barcode_image %}
+                    <div class="text-center mb-4">
+                        <h6 class="fw-semibold text-navy mb-3" style="font-size: 0.9rem;">
+                            <i class="bi bi-upc-scan me-1"></i> Barcode
+                        </h6>
+                        <div class="d-inline-block p-3" style="background: #ffffff; border-radius: 16px; border: 2px solid #f0f2f5;">
+                            <img src="{{ waybill.barcode_image.url }}" width="320" class="img-fluid" style="border-radius: 8px;">
+                        </div>
+                        <p class="text-secondary mt-2" style="font-size: 0.75rem;">
+                            <i class="bi bi-info-circle me-1"></i> Scan for quick tracking
+                        </p>
+                    </div>
+                {% endif %}
+                
+                <hr style="border-color: #f0f2f5;">
+                
+                <!-- Action Buttons -->
+                <div class="d-flex flex-wrap gap-3">
+                    {% if waybill.pdf_file %}
+                        <a href="{{ waybill.pdf_file.url }}" class="btn" 
+                           style="background: linear-gradient(135deg, #0A2540 0%, #1a3a5c 100%); 
+                                  color: white; 
+                                  border-radius: 14px; 
+                                  padding: 14px 32px; 
+                                  font-weight: 600; 
+                                  font-size: 0.95rem; 
+                                  border: none; 
+                                  transition: all 0.3s ease; 
+                                  letter-spacing: 0.01em;
+                                  position: relative;
+                                  overflow: hidden;
+                                  display: inline-flex;
+                                  align-items: center;
+                                  gap: 10px;">
+                            <span style="position: relative; z-index: 1;">
+                                <i class="bi bi-download"></i> Download PDF
+                            </span>
+                            <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.5s ease;"></div>
+                        </a>
+                    {% endif %}
+                    
+                    <a href="/shipments/{{ parcel.awb_number }}/" class="btn" 
+                       style="background: #f8fafc; 
+                              color: #0A2540; 
+                              border: 2px solid #e8edf5; 
+                              border-radius: 14px; 
+                              padding: 14px 32px; 
+                              font-weight: 600; 
+                              font-size: 0.95rem; 
+                              transition: all 0.3s ease;
+                              display: inline-flex;
+                              align-items: center;
+                              gap: 8px;">
+                        <i class="bi bi-arrow-left"></i> Back to Details
+                    </a>
+                    
+                    <a href="/api/public-track/{{ parcel.awb_number }}/" class="btn ms-auto" 
+                       style="background: transparent; 
+                              color: #0A2540; 
+                              border: none; 
+                              padding: 14px 20px; 
+                              font-weight: 500; 
+                              font-size: 0.95rem; 
+                              transition: all 0.3s ease;
+                              display: inline-flex;
+                              align-items: center;
+                              gap: 8px;">
+                        <i class="bi bi-geo-alt"></i> Track Parcel
+                    </a>
+                </div>
+                
+                <!-- Waybill Info -->
+                <div class="mt-4 p-3" style="background: #fefce8; border-radius: 12px; border: 1px solid #fde68a;">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="bi bi-info-circle" style="color: #92400e; font-size: 1.1rem; margin-top: 2px;"></i>
+                        <div>
+                            <p class="mb-0" style="font-size: 0.8rem; color: #92400e;">
+                                <strong>Waybill Information:</strong> This document serves as proof of shipment. 
+                                Please keep a copy for your records.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== BUTTON HOVER EFFECTS ===== */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15) !important;
+    }
+    
+    .btn:hover > div {
+        left: 100% !important;
+    }
+    
+    .btn:active {
+        transform: translateY(0px);
+    }
+    
+    .btn-outline:hover {
+        background: #f1f5f9 !important;
+        border-color: #0A2540 !important;
+    }
+    
+    .btn-track:hover {
+        color: #2d6b9b !important;
+    }
+    
+    /* Card hover effect */
+    .card {
+        transition: box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+    
+    /* QR/Barcode container hover */
+    .d-inline-block.p-3 {
+        transition: all 0.3s ease;
+    }
+    
+    .d-inline-block.p-3:hover {
+        border-color: #0A2540 !important;
+        box-shadow: 0 4px 16px rgba(10, 37, 64, 0.08);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.85rem;
+        }
+        .d-flex.flex-wrap.gap-3 {
+            flex-direction: column;
+            align-items: stretch !important;
+        }
+        .btn.ms-auto {
+            margin-left: 0 !important;
+        }
+        img[width="320"] {
+            width: 100% !important;
+            max-width: 300px;
+        }
+        img[width="180"] {
+            width: 100% !important;
+            max-width: 150px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-6 {
+            margin-bottom: 0.5rem;
+        }
+        .row.g-3 {
+            --bs-gutter-y: 0.5rem;
+        }
+        .d-inline-block.p-3 {
+            padding: 1rem !important;
+        }
+    }
+</style>
+
+{% endblock %}

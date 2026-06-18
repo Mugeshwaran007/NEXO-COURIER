@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Failed Delivery</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>
+
+        Reason
+
+    </label>
+
+    <textarea
+        name="reason"
+        class="form-control"
+        required></textarea>
+
+    <br>
+
+    <button
+        class="btn btn-danger">
+
+        Mark Failed
+
+    </button>
+
+</form>
+
+{% endblock %}
